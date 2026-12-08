@@ -119,6 +119,30 @@ const dict = {
         'Тільки робочі продукти: live-додатки з папки «робота» + повноцінні демо (без заглушок).',
       items: [
         {
+          id: 'yuzu',
+          title: 'Yuzuha 3D Terminal',
+          text: 'Інтерактивний 3D-термінал і симулятор з анімованим інтерфейсом.',
+          tags: ['3D', 'React', 'Live'],
+        },
+        {
+          id: 'ascent',
+          title: 'MNEMO // ASCENT',
+          text: 'Crypto-noir детектив: спогади як Echoes, механіка WIPE.',
+          tags: ['Game', 'Noir', 'Live'],
+        },
+        {
+          id: 'roblox',
+          title: 'Roblox Market',
+          text: 'Маркетплейс ігрових предметів з каталогом та фільтрами.',
+          tags: ['Market', 'React', 'Live'],
+        },
+        {
+          id: 'ash',
+          title: 'ASH ($ASH) Cathedral',
+          text: 'TON демо-платформа з bonding curve та візуальним сетингом.',
+          tags: ['TON', 'Web3', 'Live'],
+        },
+        {
           id: 'void',
           title: 'VOID.OS Board',
           text: 'Жива карта лотів: claim, ledger, інтерактивна дошка.',
@@ -277,6 +301,30 @@ const dict = {
         'Only working products: live apps from the work folder + full demos (no stubs).',
       items: [
         {
+          id: 'yuzu',
+          title: 'Yuzuha 3D Terminal',
+          text: 'Interactive 3D terminal and simulator with animated UI.',
+          tags: ['3D', 'React', 'Live'],
+        },
+        {
+          id: 'ascent',
+          title: 'MNEMO // ASCENT',
+          text: 'Crypto-noir detective: memories as Echoes, WIPE mechanic.',
+          tags: ['Game', 'Noir', 'Live'],
+        },
+        {
+          id: 'roblox',
+          title: 'Roblox Market',
+          text: 'In-game items marketplace with catalog and filters.',
+          tags: ['Market', 'React', 'Live'],
+        },
+        {
+          id: 'ash',
+          title: 'ASH ($ASH) Cathedral',
+          text: 'TON demo platform with bonding curve and atmospheric UI.',
+          tags: ['TON', 'Web3', 'Live'],
+        },
+        {
           id: 'void',
           title: 'VOID.OS Board',
           text: 'Live lot map: claim, ledger, interactive board.',
@@ -334,6 +382,22 @@ export const PROJECT_META: Record<
   string,
   { demo: string; preview: string }
 > = {
+  yuzu: {
+    demo: 'https://yuzuha-simulator.vercel.app/',
+    preview: '/previews/roguelike.png',
+  },
+  ascent: {
+    demo: 'https://ascent-beta-taupe.vercel.app/',
+    preview: '/previews/void.png',
+  },
+  roblox: {
+    demo: 'https://roblox-market-weld.vercel.app/',
+    preview: '/previews/shop.svg',
+  },
+  ash: {
+    demo: 'https://ash-virid-five.vercel.app/',
+    preview: '/previews/tribal.jpg',
+  },
   void: {
     demo: 'https://ashy-gamma-42.vercel.app/',
     preview: '/previews/void.png',
@@ -343,7 +407,7 @@ export const PROJECT_META: Record<
     preview: '/previews/void.png',
   },
   ebay: {
-    demo: '/demos/ebay/index.html',
+    demo: 'https://bayfinder-mocha.vercel.app/',
     preview: '/previews/olx.svg',
   },
   tribal: {
