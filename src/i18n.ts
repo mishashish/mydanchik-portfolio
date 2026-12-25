@@ -1,5 +1,5 @@
 export type Lang = 'uk' | 'en'
-export type ProjectCategory = 'bots' | 'web' | 'ext' | 'app'
+export type ProjectCategory = 'tg' | 'web' | 'ext' | 'app'
 
 export const LANGS: { id: Lang; label: string }[] = [
   { id: 'uk', label: 'UK' },
@@ -10,128 +10,219 @@ export type ProjectLink = {
   labelUk: string
   labelEn: string
   href: string
-  kind?: 'live' | 'git' | 'demo'
+  kind?: 'live' | 'git'
 }
 
 export type ProjectItem = {
   id: string
-  num: string
   cat: ProjectCategory
-  accent: string
+  year: string
   title: string
   preview: string
   stack: string[]
-  roleUk: string
-  roleEn: string
-  summaryUk: string
-  summaryEn: string
-  bulletsUk: string[]
-  bulletsEn: string[]
-  resultUk: string
-  resultEn: string
+  typeUk: string
+  typeEn: string
+  shortUk: string
+  shortEn: string
+  detailsUk: string[]
+  detailsEn: string[]
   links: ProjectLink[]
 }
 
 export const PROJECTS: ProjectItem[] = [
+  /* ===================== REAL TELEGRAM BOTS & MINI APPS ===================== */
   {
-    id: 'konsol',
-    num: '01',
-    cat: 'app',
-    accent: '#4f7cff',
-    title: 'Konsol — Gamepad Remapper',
-    preview: '/previews/konsol.jpg',
-    stack: ['Python', 'DirectInput', 'ViGEmBus', 'Windows GUI', 'PyInstaller'],
-    roleUk: 'Десктопна програма під Windows',
-    roleEn: 'Windows Desktop Application',
-    summaryUk:
-      'Утиліта, яка перетворює будь-який бюджетний USB-джойстик на повноцінний контролер Xbox 360, DualShock 4 або клавіатуру з мишею без складних налаштувань.',
-    summaryEn:
-      'Native Windows desktop tool that turns any generic DirectInput USB gamepad into an Xbox 360 controller, DualShock 4, or keyboard & mouse in one click.',
-    bulletsUk: [
-      'Візуальний тестер кнопок, тригерів і стіків у реальному часі прямо у вікні програми',
-      'Три режими емуляції: Xbox 360 (для Steam/GTA/Forza), PlayStation 4 та клавіатура + миша',
-      'Гнучке перепризначення плутаних осей/кнопок, робота у фоновому системному треї та автозапуск із Windows',
+    id: 'fop-bot',
+    cat: 'tg',
+    year: '2026',
+    title: 'ФОП Бухгалтер Бот',
+    preview: '/previews/fop-bot.jpg',
+    stack: ['Python', 'aiogram 3', 'OpenPyXL', 'PDF / OCR ПРРО', 'NBU API'],
+    typeUk: 'Фінансовий Telegram-бот',
+    typeEn: 'FOP Finance & Tax Telegram Bot',
+    shortUk:
+      'Автоматичний облік доходів ФОП 2 та 3 групи: приймає PDF/Excel виписки 11 банків і Z-звіти ПРРО та формує готову Книгу обліку доходів у Excel.',
+    shortEn:
+      'Automated accounting Telegram bot for sole proprietors: parses PDF/XLSX statements from 11 banks and POS Z-reports into official Excel tax ledgers.',
+    detailsUk: [
+      'Автоматичне розпізнавання виписок Monobank, ПриватБанк, A-Bank, ПУМБ, Укрсиббанк, ОТП, Таскомбанк та реєстрів/актів NovaPay',
+      'OCR-парсинг фото та PDF фіскальних чеків Checkbox ПРРО (готівка, безготівка, повернення) + перерахунок валюти за курсом НБУ',
+      'Точна класифікація: відділяє перекази власних коштів (колонка 8) і повернення (колонка 7), додає комісії еквайрингу WayForPay/NovaPay (колонка 6) і генерує .xlsx з формулами',
     ],
-    bulletsEn: [
-      'Live visual controller tester for sticks, triggers, and face buttons inside a clean dark UI',
-      'Instant switching between Xbox 360, DualShock 4, and Keyboard + Mouse emulation profiles',
-      'Custom button/axis remapper for miswired pads, silent system-tray mode, and Windows autostart',
+    detailsEn: [
+      'Auto-detects statements across 11 Ukrainian banks (Monobank, PrivatBank, A-Bank, PUMB, etc.) and NovaPay acts/registries',
+      'OCR extraction for Checkbox POS fiscal Z-reports (cash vs. card turnover) plus NBU FX rate conversion',
+      'Separates own-account transfers and refunds, restores gross acquiring fees, tracks annual tax limits, and generates formula-verified Excel books',
     ],
-    resultUk: 'Підключив по USB → обрав режим → працює в будь-якій грі за 2 секунди',
-    resultEn: 'Plug in USB → pick profile → works across Steam & PC games in 2 seconds',
+    links: [],
+  },
+  {
+    id: 'giftio',
+    cat: 'tg',
+    year: '2026',
+    title: 'Giftio — Telegram Mini App',
+    preview: '/previews/giftio.jpg',
+    stack: ['React', 'Node.js', 'Telegram WebApp', 'TON Escrow', 'CryptoBot', 'SQLite'],
+    typeUk: 'Telegram Mini App + TON Платежі',
+    typeEn: 'Telegram Mini App + TON Payments',
+    shortUk:
+      'Повноцінний Telegram Mini App із кейсами Telegram Gifts, TON-депозитами й виводами, Provably Fair режимами (PvP Coinflip, Jackpot, Crash), інвентарем і рефералкою.',
+    shortEn:
+      'Full-stack Telegram Mini App featuring Telegram Gift cases, automated TON & CryptoBot deposits/withdrawals, Provably Fair PvP modes, inventory, and referrals.',
+    detailsUk: [
+      'Серверна перевірка Telegram initData, підписки на канал (getChatMember), реферальної системи та адмін-панель керування економікою',
+      'Прийом депозитів через TON-поллер і вебхуки CryptoBot, інвентар подарунків та вивід активів із захищеним ескроу',
+      'Жива стрічка відкриттів (Live Portals), PvP-кімнати Coinflip / Jackpot, Crash-рушій з Provably Fair хешами та прокачка персонажа Міні-Пепе',
+    ],
+    detailsEn: [
+      'Cryptographic Telegram initData auth, channel membership verification, multi-tier referral engine, and live admin dashboard',
+      'Automated TON blockchain deposit poller, CryptoBot webhooks, gift inventory management, and escrow withdrawal queue',
+      'Real-time live drops feed, Provably Fair Coinflip / Jackpot / Crash state machines, and interactive companion progression',
+    ],
+    links: [],
+  },
+  {
+    id: 'ops-bot',
+    cat: 'tg',
+    year: '2026',
+    title: 'TIMING — Shift & Group Ops Bot',
+    preview: '/previews/ops-bot.jpg',
+    stack: ['Python', 'aiogram 3', 'SQLAlchemy Async', 'FSM', 'Timezones'],
+    typeUk: 'Telegram-бот керування змінами й командами',
+    typeEn: 'Team Shift & Group Management Bot',
+    shortUk:
+      'Робочий Telegram-бот для адміністрування команд і чатерів по групах: графіки та види змін, автоматичні переклички присутності, шаблони завдань і ролі адмінів.',
+    shortEn:
+      'Operations Telegram bot managing remote teams across workgroups: custom shift schedules, automated attendance pings, task templates, and admin roles.',
+    detailsUk: [
+      'Керування десятками робочих груп з одного меню: призначення адмінів за ролями, додавання чатерів зміни та гнучкі часові пояси',
+      'Налаштування видів змін (час початку/завершення, інтервали нагадувань) та автоматичний контроль присутності в чаті',
+      'Спільні та групові шаблони завдань із автопідстановкою тегів працівників і швидким запуском зміни в один клік',
+    ],
+    detailsEn: [
+      'Centralized multi-group control panel with role-based admin permissions, operator rosters, and per-group timezone offsets',
+      'Configurable shift types and reminder intervals with automated attendance verification inside Telegram groups',
+      'Reusable task templates with dynamic @username formatting and one-tap shift launch/stop controls',
+    ],
+    links: [],
+  },
+  {
+    id: 'ton-bot',
+    cat: 'tg',
+    year: '2025',
+    title: 'TON Access & Billing Bot',
+    preview: '/previews/ton-bot.jpg',
+    stack: ['Python', 'aiogram', 'Telegram Mini App', 'TON Mainnet', 'Tonkeeper'],
+    typeUk: 'Платіжний Telegram-бот + WebApp доступу',
+    typeEn: 'TON Payment & Gated Access Bot',
+    shortUk:
+      'Бот і вбудований WebApp для продажу закритого доступу за TON: автоматична перевірка хешу транзакції в TON Mainnet і миттєва видача статусу ALLOWED.',
+    shortEn:
+      'Telegram bot and payment WebApp gating private content behind on-chain TON Mainnet transfers with instant transaction hash verification.',
+    detailsUk: [
+      'Вбудований інтерфейс оплати з прямим редіректом у Tonkeeper / @wallet та копіюванням реквізитів і коментаря платежу',
+      'Автоматична перевірка статусу транзакції в мережі TON Mainnet із відображенням TX Hash та посиланням на експлорер',
+      'Миттєва активація доступу за командами /start, /status, /portfolio без ручної модерації скріншотів',
+    ],
+    detailsEn: [
+      'Native dark WebApp checkout launching Tonkeeper or @wallet via deep links with pre-filled recipient and memo',
+      'On-chain TON Mainnet verification displaying confirmed TX hashes and direct block explorer links',
+      'Instant automated access unlocking across bot commands without manual admin review',
+    ],
+    links: [],
+  },
+  {
+    id: 'crispets',
+    cat: 'tg',
+    year: '2026',
+    title: 'CRISPETS — RPG Telegram Mini App',
+    preview: '/previews/crispets.jpg',
+    stack: ['React 19', 'TypeScript', 'TonConnect', 'STON.fi / Jettons', 'Vercel API'],
+    typeUk: 'Ігровий Telegram Mini App з TonConnect',
+    typeEn: 'Pixel RPG Telegram Mini App + TonConnect',
+    shortUk:
+      'Піксельна RPG-гра всередині Telegram у форматі ретро-консолі: відкритий світ, бої, риболовля, інкубація яєць, підключення гаманця TonConnect і клейм токенів.',
+    shortEn:
+      'Handheld-styled pixel RPG Telegram Mini App featuring open-world exploration, turn-based battles, egg hatching, TonConnect wallet linking, and token vesting.',
+    detailsUk: [
+      'Власний ігровий рушій на React + TypeScript: пересування картою, діалоги з NPC, покрокові битви, інвентар і 9-кроковий навчальний курс',
+      'Інтеграція TonConnect для прив’язки TON-гаманця, щоденних бонусів холдерам та серверного обліку клейму (`/api/ledger`, `/api/claim`)',
+      'Повна двомовна локалізація інтерфейсу на льоту зі збереженням прогресу гравця',
+    ],
+    detailsEn: [
+      'Custom React + TypeScript game engine with tilemap exploration, NPC quests, turn-based battles, fishing, and real-time egg hatching',
+      'TonConnect wallet bridge with serverless `/api/ledger` and `/api/claim` endpoints for token vesting and holder rewards',
+      'Instant runtime language switching and persistent save architecture tailored for mobile Telegram WebViews',
+    ],
     links: [
       {
-        labelUk: 'GitHub репозиторій ↗',
-        labelEn: 'GitHub Repository ↗',
+        labelUk: 'Відкрити Mini App ↗',
+        labelEn: 'Open Live Mini App ↗',
+        href: 'https://poket-jade.vercel.app/',
+        kind: 'live',
+      },
+    ],
+  },
+
+  /* ===================== DESKTOP APPS, EXTENSIONS & WEB ===================== */
+  {
+    id: 'konsol',
+    cat: 'app',
+    year: '2026',
+    title: 'Konsol — Windows Gamepad Utility',
+    preview: '/previews/konsol.jpg',
+    stack: ['Python', 'DirectInput', 'ViGEmBus', 'Windows GUI', 'PyInstaller'],
+    typeUk: 'Настільна програма під Windows',
+    typeEn: 'Windows Desktop Application',
+    shortUk:
+      'Десктопна утиліта для USB-геймпадів на Windows: емулює контролер Xbox 360, DualShock 4 або клавіатуру з мишею та показує натискання кнопок наживо.',
+    shortEn:
+      'Windows desktop app turning any generic DirectInput USB gamepad into an Xbox 360 pad, DualShock 4, or keyboard & mouse in one click.',
+    detailsUk: [
+      'Інтерактивна схема геймпада у вікні програми для миттєвої перевірки всіх кнопок, хрестовини, тригерів і стіків',
+      'Перемикання профілю емуляції (Xbox 360 / PlayStation 4 / Клавіатура та миша) та перепризначення переплутаних кнопок',
+      'Згортання у системний трей без переривання гри та автозапуск разом із Windows',
+    ],
+    detailsEn: [
+      'Real-time visual controller diagram testing sticks, triggers, D-pad, and face buttons',
+      'One-click switching between Xbox 360, DualShock 4, and Keyboard + Mouse emulation modes plus custom button remapping',
+      'Background system-tray execution, Steam compatibility tools, and Windows autostart installer',
+    ],
+    links: [
+      {
+        labelUk: 'GitHub ↗',
+        labelEn: 'GitHub ↗',
         href: 'https://github.com/mishashish/konsol',
         kind: 'git',
       },
     ],
   },
   {
-    id: 'fop-bot',
-    num: '02',
-    cat: 'bots',
-    accent: '#b47cff',
-    title: 'FOP Finance & Tax Bot',
-    preview: '/previews/fop-bot.jpg',
-    stack: ['Python', 'aiogram 3', 'PDF/Excel Parser', 'OCR ПРРО', 'OpenPyXL'],
-    roleUk: 'Фінансовий Telegram-бот для ФОП',
-    roleEn: 'Automated FOP Accounting & Tax Bot',
-    summaryUk:
-      'Автоматизований бот-бухгалтер для українських ФОП: приймає банківські виписки та чеки ПРРО і сам формує офіційну Книгу обліку доходів із податковими формулами.',
-    summaryEn:
-      'End-to-end accounting Telegram bot that ingests multi-bank PDF/XLSX statements and POS receipts to build ready-to-file tax ledgers.',
-    bulletsUk: [
-      'Автовизначення виписок Monobank, PrivatBank, A-Bank, PUMB, Credit Agricole та реєстрів NovaPay',
-      'Точне розділення операцій: відділяє перекази власних коштів (К8) і повернення (К7), відновлює комісії еквайрингу WayForPay / LiqPay (К6)',
-      'Контроль річного ліміту ФОП 3 групи, розрахунок ЄП 5% + ВЗ та генерація готового .xlsx з формулами',
-    ],
-    bulletsEn: [
-      'Auto-detects PDF/XLSX bank statements from Monobank, PrivatBank, A-Bank, PUMB, and NovaPay registries',
-      'Classifies credits vs. own-account transfers, refunds, and restores gross acquiring fees (WayForPay / LiqPay)',
-      'Tracks annual tax thresholds, calculates 5% Single Tax + levies, and exports formula-verified Excel books',
-    ],
-    resultUk: 'Зводить місячну бухгалтерію ФОП з 3–4 банків за 15 секунд замість ручних таблиць',
-    resultEn: 'Reconciles multi-bank monthly statements in 15 seconds instead of hours in Excel',
-    links: [
-      {
-        labelUk: 'Інтерактивний симулятор ↗',
-        labelEn: 'Interactive Simulator ↗',
-        href: '/demos/buh/index.html',
-        kind: 'demo',
-      },
-    ],
-  },
-  {
     id: 'robin',
-    num: '03',
     cat: 'ext',
-    accent: '#28e07b',
+    year: '2026',
     title: 'ROBIN — On-Chain Terminal',
     preview: '/previews/robin.jpg',
     stack: ['Chrome MV3', 'TypeScript', 'Solana / EVM RPC', 'DEX Screener API'],
-    roleUk: 'Крипто-розширення Chrome + Вебтермінал',
-    roleEn: 'Chrome Extension + Web On-Chain Terminal',
-    summaryUk:
-      'Браузерний криптотермінал і anti-rug сканер токенів із перевіркою ліквідності, концентрації холдерів, моніторингом гаманців та бейджами прямо у стрічці X/Twitter.',
-    summaryEn:
-      'Browser crypto terminal & anti-rug scanner auditing liquidity, mint/freeze authority, top-holder concentration, and badging contract addresses directly inside X/Twitter.',
-    bulletsUk: [
-      'Миттєвий аудит смартконтрактів Solana та EVM: перевірка DEX Paid/Boosts, Mint & Freeze authority і slippage',
-      'Вбудований оверлей для X/Twitter — автоматично підсвічує ризики контрактів прямо в постах',
-      'Відстеження PnL гаманців, кастомний вотчліст і демо-торгівля (Paper Trading) без ризику',
+    typeUk: 'Браузерне розширення Chrome + Вебтермінал',
+    typeEn: 'Chrome Extension + Web On-Chain Terminal',
+    shortUk:
+      'Криптотермінал у бічній панелі Chrome: anti-rug аудит смартконтрактів Solana/EVM, моніторинг гаманця, бейджі токенів у стрічці X/Twitter і демо-торгівля.',
+    shortEn:
+      'Chrome crypto terminal with deep Solana/EVM anti-rug token audits, wallet tracking, automatic X/Twitter contract badges, and paper trading.',
+    detailsUk: [
+      'Перевірка контрактів за секунду: статус DEX Paid/Boosts, Mint & Freeze authority, концентрація топ-10 холдерів і slippage',
+      'Контент-скрипт для X/Twitter, який автоматично підсвічує знайдені адреси токенів прямо в постах',
+      'Вкладки Market, Wallet, Scanner, Focus і Tools із синхронізованим вебтерміналом',
     ],
-    bulletsEn: [
-      'Deep Solana & EVM contract audit: verifies DEX Paid status, Mint/Freeze flags, top-10 holders, and slippage impact',
-      'In-feed X/Twitter overlay that automatically badges token contracts while scrolling',
-      'Live wallet tracker, trending DEX runners feed, and risk-free paper trading mode',
+    detailsEn: [
+      'Audits DEX Paid status, Mint/Freeze authority, top-10 holder concentration, and SOL slippage impact from any contract or link',
+      'In-feed X/Twitter overlay automatically badging contract addresses as you scroll',
+      'Full 5-tab workspace (Market, Wallet, Scanner, Focus, Tools) running both in Chrome Side Panel and on the web',
     ],
-    resultUk: 'Працює як Side Panel у Chrome та як окремий живий вебтермінал',
-    resultEn: 'Runs seamlessly as a Chrome Side Panel and standalone web terminal',
     links: [
       {
-        labelUk: 'Відкрити вебтермінал ↗',
+        labelUk: 'Відкрити термінал ↗',
         labelEn: 'Open Web Terminal ↗',
         href: 'https://yuzuha-robinhood.vercel.app/',
         kind: 'live',
@@ -139,70 +230,96 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'ton-bot',
-    num: '04',
-    cat: 'bots',
-    accent: '#38bdf8',
-    title: 'TON Billing & Private Club Bot',
-    preview: '/previews/ton-bot.jpg',
-    stack: ['aiogram 3', 'Telegram Mini App', 'TON API / Tonkeeper', 'SQLite/Postgres'],
-    roleUk: 'Платіжний бот підписок + TON Mini App',
-    roleEn: 'Crypto Subscription Bot + TON Mini App',
-    summaryUk:
-      'Повністю автоматичний білінг для платних Telegram-каналів і закритих спільнот з оплатою в TON/USDT через Tonkeeper та @wallet.',
-    summaryEn:
-      'Turnkey subscription billing bot and Telegram Mini App for gated channels with automated on-chain TON/USDT payment verification.',
-    bulletsUk: [
-      'Генерація інвойсів з унікальним Memo-коментарем та Mini App із deep-link відкриттям Tonkeeper / Telegram Wallet',
-      'Вебхук-перевірка транзакції в блокчейні TON за 3 секунди без участі адміністратора',
-      'Видача одноразових інвайт-посилань (member_limit=1), нагадування про продовження та автокік після завершення тарифу',
+    id: 'rilumi',
+    cat: 'ext',
+    year: '2026',
+    title: 'RILUMI — Side-Panel Workspace',
+    preview: '/previews/rilumi.jpg',
+    stack: ['Chrome Side Panel', 'TypeScript', 'WebGL', 'Risk Calculators'],
+    typeUk: 'Розширення Chrome Side Panel + Вебдодаток',
+    typeEn: 'Chrome Side-Panel Extension + Web App',
+    shortUk:
+      'Робоча бічна панель браузера з калькулятором ризику й розміру позиції (R:R), криптоконвертером, локальним нотатником, аудіоплеєром і AI-чатом.',
+    shortEn:
+      'Browser side-panel workspace packing a position & risk calculator (R:R), asset converter, auto-saved scratchpad, music deck, and AI assistant.',
+    detailsUk: [
+      'Position & Risk Calculator: миттєвий розрахунок цілі/стопу у $ та % і співвідношення Risk/Reward перед входом в угоду',
+      'Вбудований програвач потоків (радіо, YouTube, Spotify, локальні MP3) та записник із автозбереженням',
+      'Монохромний режим фокусування та захист від фішингових дрейнерів',
     ],
-    bulletsEn: [
-      'Generates unique memo invoices with a native Telegram Mini App launching Tonkeeper or @wallet in one tap',
-      'Verifies incoming TON transfers on-chain within seconds — zero manual admin screenshots',
-      'Issues single-use invite links (limit: 1 user) and runs automated expiry reminders & removal crons',
+    detailsEn: [
+      'Instant Position & Risk Calculator computing target profit, stop-loss dollar impact, and R:R ratio',
+      'Built-in streaming deck (Nightride FM, YouTube, Spotify, local MP3) and persistent local scratchpad',
+      'Monochrome focus filter and anti-drainer security layer',
     ],
-    resultUk: '100% автоматичний прийом криптооплат і керування доступом 24/7',
-    resultEn: '100% hands-free crypto monetization and member access lifecycle 24/7',
     links: [
       {
-        labelUk: 'Інтерактивний симулятор ↗',
-        labelEn: 'Interactive Simulator ↗',
-        href: '/demos/bot/index.html',
-        kind: 'demo',
+        labelUk: 'Відкрити RILUMI ↗',
+        labelEn: 'Open RILUMI ↗',
+        href: 'https://vesper-mempool.vercel.app/',
+        kind: 'live',
+      },
+    ],
+  },
+  {
+    id: 'blink',
+    cat: 'ext',
+    year: '2026',
+    title: 'BLINK VPN',
+    preview: '/previews/blink.jpg',
+    stack: ['JavaScript', 'Chrome Proxy API', 'Web Dashboard', 'IP Check'],
+    typeUk: 'Браузерний VPN та продуктовий сайт',
+    typeEn: 'Browser VPN Extension & Web Platform',
+    shortUk:
+      'Керування захищеним VPN-підключенням прямо в браузері зі швидкою зміною локацій та перевіркою реального IP і стану з’єднання.',
+    shortEn:
+      'Browser VPN interface and product platform with instant node switching and built-in real-time IP & tunnel status verification.',
+    detailsUk: [
+      'Підключення проксі-тунелю в один клік без встановлення важких системних драйверів',
+      'Перевірка поточного IP, країни та затримки з’єднання прямо на головному екрані',
+      'Продуктовий сайт із тарифами, інструкцією налаштування та кабінетом користувача',
+    ],
+    detailsEn: [
+      'One-click encrypted browser proxy routing without OS-level bloatware',
+      'Live IP address, region, and connection health inspector built into the UI',
+      'Production web platform with plans, setup guides, and wallet login',
+    ],
+    links: [
+      {
+        labelUk: 'Сайт BLINK ↗',
+        labelEn: 'Visit Site ↗',
+        href: 'https://blinkvpn.sbs/',
+        kind: 'live',
       },
     ],
   },
   {
     id: 'yuzu',
-    num: '05',
     cat: 'web',
-    accent: '#9d7bff',
+    year: '2026',
     title: 'Yuzuha 3D Terminal',
     preview: '/previews/yuzu.jpg',
     stack: ['React', 'Three.js', 'WebGL / VRM', 'TypeScript', 'Vite'],
-    roleUk: 'Інтерактивний 3D-вебзастосунок',
-    roleEn: 'Interactive 3D Web Application',
-    summaryUk:
-      'Жива тривимірна сцена в браузері з анімованим VRM-персонажем, фізикою руху, перемиканням камер, голосовими реакціями та HUD-телеметрією.',
-    summaryEn:
-      'Browser-based 3D character terminal combining real-time VRM skeletal animation, camera presets, interactive poses, and live telemetry panels.',
-    bulletsUk: [
-      'Плавний рендеринг 3D-моделі з кастомними шейдерами, світлом і реакцією на курсор та кліки',
-      'Керування позами, ракурсами камери, режимом X-Ray та інтерактивними діалогами',
-      'Оптимізоване завантаження асетів і стабільні 60 FPS у десктопному та мобільному браузері',
+    typeUk: 'Інтерактивний 3D-вебзастосунок',
+    typeEn: 'Interactive 3D Web Application',
+    shortUk:
+      'Тривимірна вебсцена в реальному часі з анімованим VRM-персонажем, перемиканням ракурсів камери, позами та HUD-панелями телеметрії.',
+    shortEn:
+      'Real-time Three.js / WebGL character terminal with interactive VRM animations, camera presets, X-Ray wireframe mode, and telemetry HUD.',
+    detailsUk: [
+      'Плавний 3D-рендеринг моделі у браузері зі слідкуванням погляду за курсором та інтерактивними реакціями',
+      'Панель керування камерою, позами, освітленням і скелетним X-Ray режимом',
+      'Оптимізований бандл на React + Vite зі стабільними 60 FPS',
     ],
-    bulletsEn: [
-      'Real-time VRM character rendering with custom lighting, cursor gaze tracking, and interactive animations',
-      'HUD control deck for camera presets, poses, wireframe X-Ray mode, and live status widgets',
-      'Optimized asset pipeline delivering smooth 60 FPS across desktop and mobile browsers',
+    detailsEn: [
+      'Smooth browser VRM character rendering with cursor gaze tracking and interactive pose triggers',
+      'HUD controls for camera zoom presets, lighting, wireframe X-Ray inspection, and live widgets',
+      'Fast asset pipeline deployed on Vercel with open source code on GitHub',
     ],
-    resultUk: 'Публічний live-білд на Vercel + відкритий вихідний код на GitHub',
-    resultEn: 'Deployed live on Vercel with full public source code on GitHub',
     links: [
       {
-        labelUk: 'Відкрити проєкт ↗',
-        labelEn: 'Open Live App ↗',
+        labelUk: 'Відкрити сайт ↗',
+        labelEn: 'Live App ↗',
         href: 'https://yuzuha-simulator.vercel.app/',
         kind: 'live',
       },
@@ -215,140 +332,32 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'blink',
-    num: '06',
-    cat: 'ext',
-    accent: '#c8ff2e',
-    title: 'BLINK VPN',
-    preview: '/previews/blink.jpg',
-    stack: ['JavaScript', 'Chrome Proxy API', 'Web UI', 'IP Telemetry'],
-    roleUk: 'VPN-сервіс та браузерний клієнт',
-    roleEn: 'Browser VPN Client & Web Platform',
-    summaryUk:
-      'Швидкий VPN-інтерфейс для браузера з миттєвим підключенням, вибором локацій, перевіркою реального IP/DNS та захистом трафіку в один клік.',
-    summaryEn:
-      'High-speed browser VPN platform featuring one-click encrypted routing, node switching, and instant IP/location leak verification.',
-    bulletsUk: [
-      'Миттєве перемикання проксі-вузлів без перезавантаження сторінок і встановлення важких клієнтів',
-      'Вбудований сканер IP-адреси, затримки (ping) та статусу захищеного з’єднання',
-      'Продуктовий лендінг з кабінетом тарифів, підключенням гаманця та видачею конфігів',
-    ],
-    bulletsEn: [
-      'Zero-friction browser tunnel switching without bulky OS installers',
-      'Built-in IP, latency, and connection integrity checker directly on the dashboard',
-      ' bold cyber-neon landing page with plan management and instant setup flow',
-    ],
-    resultUk: 'Запущений публічний продуктовий сайт blinkvpn.sbs',
-    resultEn: 'Live production storefront & client dashboard at blinkvpn.sbs',
-    links: [
-      {
-        labelUk: 'Сайт BLINK VPN ↗',
-        labelEn: 'Visit BLINK VPN ↗',
-        href: 'https://blinkvpn.sbs/',
-        kind: 'live',
-      },
-    ],
-  },
-  {
-    id: 'ops-bot',
-    num: '07',
-    cat: 'bots',
-    accent: '#a78bfa',
-    title: 'Team Shifts & Support CRM Bot',
-    preview: '/previews/ops-bot.jpg',
-    stack: ['Python', 'aiogram 3', 'SQLAlchemy Async', 'PostgreSQL', 'FSM'],
-    roleUk: 'Операційний бот змін та SLA-підтримки',
-    roleEn: 'Team Shift Roster & SLA Support CRM Bot',
-    summaryUk:
-      'Корпоративний Telegram-бот для керування командами підтримки й чатерами в десятках груп: контроль присутності на змінах, тікети клієнтів і звіти адмінів.',
-    summaryEn:
-      'Multi-group operations bot managing remote shift attendance across timezones, automated check-in pings, and SLA customer support tickets.',
-    bulletsUk: [
-      'Гнучкі типи змін і часові пояси: бот сам надсилає переклички в групи й фіксує час реакції кожного оператора',
-      'Маршрутизація звернень клієнтів на активну зміну зі статусами OPEN / CLOSED та підрахунком SLA',
-      'Рольова модель (Owner, Admin, Operator), шаблони відповідей і зведені дайджести за зміну',
-    ],
-    bulletsEn: [
-      'Configurable shift schedules & timezones with automated group attendance pings and late-response escalation',
-      'Customer ticket queue routed to checked-in operators with live SLA response metrics',
-      'Role-based admin permissions, message templates, and automated end-of-shift performance digests',
-    ],
-    resultUk: 'Контролює дисципліну змін і звернення клієнтів у 10+ робочих групах одночасно',
-    resultEn: 'Automates attendance & ticket SLA across 10+ active Telegram workgroups',
-    links: [
-      {
-        labelUk: 'Інтерактивний симулятор ↗',
-        labelEn: 'Interactive Simulator ↗',
-        href: '/demos/support/index.html',
-        kind: 'demo',
-      },
-    ],
-  },
-  {
-    id: 'rilumi',
-    num: '08',
-    cat: 'ext',
-    accent: '#7dd3fc',
-    title: 'RILUMI — Trading & Focus Deck',
-    preview: '/previews/rilumi.jpg',
-    stack: ['Chrome Side Panel', 'WebGL Canvas', 'TypeScript', 'Risk Math'],
-    roleUk: 'Розширення бічної панелі браузера + Вебдодаток',
-    roleEn: 'Chrome Side-Panel Workspace + Web App',
-    summaryUk:
-      'Робоча панель трейдера й розробника у Chrome: фінансові калькулятори позиції та ризику (R:R), конвертер активів, нотатник із автозбереженням, музика й AI-помічник.',
-    summaryEn:
-      'All-in-one browser side-panel combining position & risk/reward calculators, live asset converter, local scratchpad, streaming player, and AI assistant.',
-    bulletsUk: [
-      'Калькулятор ризику угоди: миттєво рахує профіт/стоп у $ та % і співвідношення Risk/Reward',
-      'Вбудований аудіоплеєр (радіо, YouTube, Spotify, локальні MP3) та режим фокусування без виходу з вкладки',
-      'Захисний anti-drainer щит, VHS-фільтр сторінок та синхронізована вебверсія',
-    ],
-    bulletsEn: [
-      'Instant Position & Risk Calculator computing target profit, stop-loss dollar impact, and R:R ratio',
-      'Embedded Nightride/YouTube/Spotify audio deck and auto-saved local scratchpad for wallets & levels',
-      'Anti-drainer warning layer, monochrome focus mode, and hosted web companion',
-    ],
-    resultUk: 'Замінює 5 окремих вкладок єдиною панеллю поруч із робочим сайтом',
-    resultEn: 'Replaces 5 separate utility tabs with one persistent browser side panel',
-    links: [
-      {
-        labelUk: 'Відкрити RILUMI Web ↗',
-        labelEn: 'Open RILUMI Web ↗',
-        href: 'https://vesper-mempool.vercel.app/',
-        kind: 'live',
-      },
-    ],
-  },
-  {
     id: 'bay',
-    num: '09',
     cat: 'web',
-    accent: '#2dd4bf',
+    year: '2026',
     title: 'BayFinder — eBay Deal Parser',
     preview: '/previews/bay.jpg',
-    stack: ['TypeScript', 'SerpApi', 'Vercel Serverless', 'Deal Scoring'],
-    roleUk: 'Парсер та аналітика вигідних угод eBay',
-    roleEn: 'Live eBay Listing Parser & Deal Scorer',
-    summaryUk:
-      'Сервіс пошуку недооцінених товарів на міжнародних доменах eBay із прозорим алгоритмом оцінки кожного лота від 0 до 100 балів.',
-    summaryEn:
-      'Real-time eBay search & arbitrage analyzer that scores listings 0–100 against market median price, shipping cost, and seller reputation.',
-    bulletsUk: [
-      'Серверний проксі-парсинг живої видачі eBay (.com, .de, .co.uk) з кешуванням і захистом ключів',
-      'Розрахунок медіанної ціни вибірки та автоматичне підсвічування лотів на 20–35% дешевше ринку',
-      'Фільтрація за мінімальним відсотком позитивних відгуків продавця, кількістю рев’ю, станом і доставкою',
+    stack: ['TypeScript', 'SerpApi', 'Vercel Serverless', 'Deal Score'],
+    typeUk: 'Парсер та скоринг вигідних лотів eBay',
+    typeEn: 'Live eBay Parser & Deal Scorer',
+    shortUk:
+      'Пошук і аналітика живих оголошень eBay через SerpApi з автоматичною оцінкою вигідності угоди (0–100) відносно медіани ринку, доставки й продавця.',
+    shortEn:
+      'Live eBay listing analyzer scoring items 0–100 against sample median price, shipping cost, condition, and seller feedback.',
+    detailsUk: [
+      'Серверний API-маршрут для запитів до регіональних доменів eBay (.com, .de, .co.uk) у реальному часі',
+      'Алгоритм Deal Score, який підсвічує лоти суттєво дешевші за медіану вибірки від надійних продавців',
+      'Гнучкі фільтри за рейтингом продавця, кількістю відгуків, ціновим діапазоном і збереженими товарами',
     ],
-    bulletsEn: [
-      'Serverless API route querying live eBay marketplaces (.com, .de, .co.uk) with response normalization',
-      'Computes sample price medians to highlight underpriced listings with high seller trust',
-      'Granular filters for minimum deal score, seller feedback %, review count, price range, and saved lots',
+    detailsEn: [
+      'Serverless proxy querying live eBay marketplaces (.com, .de, .co.uk) and normalizing listing metadata',
+      'Transparent Deal Score algorithm comparing total landed cost against sample price medians and seller trust',
+      'Instant filtering by min deal score, feedback %, review count, and price ceiling',
     ],
-    resultUk: 'Знаходить вигідні пропозиції серед десятків оголошень за один запит',
-    resultEn: 'Surfaces underpriced, trusted-seller deals across 60+ live listings per query',
     links: [
       {
         labelUk: 'Відкрити BayFinder ↗',
-        labelEn: 'Launch BayFinder ↗',
+        labelEn: 'Open BayFinder ↗',
         href: '/demos/ebay/index.html',
         kind: 'live',
       },
@@ -356,34 +365,31 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ascent',
-    num: '10',
     cat: 'web',
-    accent: '#38bdf8',
+    year: '2026',
     title: 'MNEO // ASCENT',
     preview: '/previews/ascent.jpg',
-    stack: ['TypeScript', 'HTML5 Canvas', 'Web3 / Chain City', 'Interactive Fiction'],
-    roleUk: 'Крипто-нуар детективна вебгра',
-    roleEn: 'Crypto-Noir Detective Web Game',
-    summaryUk:
-      'Інтерактивне розслідування у піксельному мегаполісі Chain City 2029: збір доказів на дошці ниток (Yarn Board), аналіз транзакцій-спогадів і механіка WIPE.',
-    summaryEn:
-      'Playable pixel-noir memory investigation set in Chain City 2029 featuring WASD exploration, clue-threading yarn board, and on-chain lore mechanics.',
-    bulletsUk: [
-      'Повноцінний ігровий рушій у браузері: пересування локаціями (WASD / клік), діалоги, інвентар і дошка зачіпок',
-      'Працює одразу без гаманця (Play with no wallet) або з підключенням Web3 для збереження прогресу',
-      'Авторський піксель-арт, звуковий супровід та нелінійне розслідування',
+    stack: ['TypeScript', 'HTML5 Canvas', 'Game Engine', 'Web3 Optional'],
+    typeUk: 'Браузерна детективна гра',
+    typeEn: 'Crypto-Noir Detective Web Game',
+    shortUk:
+      'Інтерактивний піксель-нуар детектив у браузері: дослідження локацій (WASD / клік), дошка доказів з нитками, інвентар та нелінійне розслідування.',
+    shortEn:
+      'Playable pixel-noir detective adventure in the browser featuring WASD exploration, interactive yarn clue board, and branching case files.',
+    detailsUk: [
+      'Власний 2D-рушій на Canvas із діалогами, збором зачіпок та інтерактивною дошкою зв’язків (Yarn Board)',
+      'Миттєвий старт без реєстрації й гаманця або опційна синхронізація з Web3',
+      'Авторська піксельна графіка, анімації міста та атмосферний звук',
     ],
-    bulletsEn: [
-      'Custom browser game loop with WASD/click navigation, NPC interrogation, inventory, and interactive clue board',
-      'Zero-friction instant play without a wallet, plus optional Web3 wallet sync',
-      'Atmospheric pixel-noir skyline, terminal UI, and branching case files',
+    detailsEn: [
+      'Custom HTML5 Canvas game loop with NPC dialogues, inventory items, and clue-threading investigation board',
+      'Instant wallet-free play mode alongside optional on-chain progress linking',
+      'Hand-crafted pixel-noir art direction running at 60 FPS in any desktop browser',
     ],
-    resultUk: 'Повністю грабельний білд у браузері без встановлення',
-    resultEn: 'Playable directly in the browser at 60 FPS with zero install',
     links: [
       {
-        labelUk: 'Грати в MNEO ↗',
-        labelEn: 'Play MNEO Live ↗',
+        labelUk: 'Грати ↗',
+        labelEn: 'Play Live ↗',
         href: 'https://ascent-beta-taupe.vercel.app/',
         kind: 'live',
       },
@@ -391,34 +397,31 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'nexus',
-    num: '11',
     cat: 'web',
-    accent: '#f472b6',
+    year: '2026',
     title: 'NEXUS / CELLS',
     preview: '/previews/nexus.jpg',
-    stack: ['Next.js', 'Three.js', 'Base / EVM', 'Shared Memory'],
-    roleUk: '3D Web3-платформа зі спільною пам’яттю',
-    roleEn: '3D Honeycomb Shared-Memory Platform',
-    summaryUk:
-      'Експериментальний вебпроєкт цифрової свідомості зі 128 комірок-стільників: кожен власник комірки записує правило або спогад у спільну пам’ять персонажа.',
-    summaryEn:
-      'Interactive 128-cell 3D honeycomb entity where cell holders write persistent memories and behavioral traits into a shared digital mind.',
-    bulletsUk: [
-      'Інтерактивна 3D-сфера зі 128 стільників із вибором та переглядом стану кожної комірки',
-      'Інтеграція смартконтрактів і гаманців (MetaMask, Rabby, Coinbase) та живий журнал змін',
-      'Швидкий SSR/ клієнтський інтерфейс на Next.js з вкладками Essence, Memory, Console і Lore',
+    stack: ['Next.js', 'Three.js', 'EVM / Base', 'TypeScript'],
+    typeUk: '3D-платформа зі спільною пам’яттю',
+    typeEn: '3D Honeycomb Shared-Memory App',
+    shortUk:
+      'Вебплатформа цифрового персонажа зі спільною пам’яттю на 128 комірок-стільників, тривимірною сферою та журналом станів.',
+    shortEn:
+      'Next.js + Three.js web platform visualizing a 128-cell collective memory sphere with cell claiming and live state inspection.',
+    detailsUk: [
+      'Інтерактивна 3D-структура зі 128 комірок із переглядом вмісту та власника кожного стільника',
+      'Підключення EVM-гаманців та публічний реєстр записаних спогадів',
+      'Багатосторінкова архітектура на Next.js (Essence, Memory, Console, Lore)',
     ],
-    bulletsEn: [
-      ' Procedural 3D honeycomb sphere visualizing 128 individually claimable memory cells',
-      'Wallet integration (Base / EVM) with real-time cell ownership and public memory ledger',
-      'Multi-view Next.js architecture spanning Essence, Memory inspector, Console, and Lore',
+    detailsEn: [
+      'Interactive 3D honeycomb sphere rendering 128 individually inspectable memory cells',
+      'Wallet integration and real-time public memory ledger',
+      'Clean Next.js multi-tab interface with open source repository on GitHub',
     ],
-    resultUk: 'Живий деплой на Vercel + відкритий репозиторій на GitHub',
-    resultEn: 'Live deployment on Vercel backed by an open GitHub repository',
     links: [
       {
-        labelUk: 'Відкрити NEXUS ↗',
-        labelEn: 'Open NEXUS ↗',
+        labelUk: 'Відкрити сайт ↗',
+        labelEn: 'Live App ↗',
         href: 'https://nexus-nine-wine-41.vercel.app/',
         kind: 'live',
       },
@@ -432,34 +435,31 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ink',
-    num: '12',
     cat: 'web',
-    accent: '#f59e0b',
-    title: 'INKWARD — Neo-Tribal Studio',
+    year: '2026',
+    title: 'INKWARD — Tattoo Studio',
     preview: '/previews/ink.jpg',
-    stack: ['HTML5 / CSS3', 'Vanilla JS', 'CMS Admin Mode', 'UA / EN'],
-    roleUk: 'Брендовий сайт тату-студії + Міні-CMS',
-    roleEn: 'Tattoo Studio Brand Experience + Admin CMS',
-    summaryUk:
-      'Кінематографічний сайт neo-tribal студії з повноекранною галереєю робіт, інтерактивним вибором зон тіла, журналом, формою запису та вбудованою адмінкою.',
-    summaryEn:
-      'Editorial website for a neo-tribal tattoo studio featuring a filterable work archive, body-zone estimator, studio journal, booking flow, and inline admin editor.',
-    bulletsUk: [
-      'Інтерактивний селектор зон нанесення з орієнтовною тривалістю сеансу та підготовкою до процедури',
-      'Вбудована клієнтська адмін-панель (кнопка ADMIN) для редагування робіт і контенту без коду',
-      'Миттєве двомовне перемикання UA / EN та плавна типографіка',
+    stack: ['JavaScript', 'Editorial UI', 'Inline Admin CMS', 'UA / EN'],
+    typeUk: 'Сайт тату-студії з адмін-панеллю',
+    typeEn: 'Studio Website & Booking + Inline CMS',
+    shortUk:
+      'Сайт neo-tribal студії з фільтрованою галереєю робіт, інтерактивним гідом по зонах тіла, онлайн-записом на сеанс і вбудованим редактором контенту.',
+    shortEn:
+      'Editorial tattoo studio website featuring a filterable portfolio, interactive body-zone session guide, booking form, and inline admin CMS.',
+    detailsUk: [
+      'Калькулятор-гід по зонах тіла з орієнтовною тривалістю сеансу та рекомендаціями догляду',
+      'Режим ADMIN прямо на сайті для додавання/редагування робіт без розробника',
+      'Повна двомовність (UA / EN) та швидка адаптивна верстка',
     ],
-    bulletsEn: [
-      'Interactive body-zone guide calculating session duration, healing notes, and booking briefs',
-      'Built-in browser Admin CMS allowing the studio to edit gallery works and copy live',
-      'Bilingual UA / EN toggle with high-contrast editorial art direction',
+    detailsEn: [
+      'Interactive body-zone selector estimating session time and prep notes before booking',
+      'Built-in Admin mode allowing studio staff to update gallery items and copy in place',
+      'Bilingual UA / EN toggle and responsive high-contrast layout',
     ],
-    resultUk: 'Готовий комерційний шаблон преміум-студії з адмін-режимом',
-    resultEn: 'Turnkey studio website combining luxury branding with self-service content editing',
     links: [
       {
-        labelUk: 'Відкрити INKWARD ↗',
-        labelEn: 'Open INKWARD ↗',
+        labelUk: 'Відкрити сайт ↗',
+        labelEn: 'Open Site ↗',
         href: '/demos/tribal/index.html',
         kind: 'live',
       },
@@ -467,34 +467,31 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'cafe',
-    num: '13',
     cat: 'web',
-    accent: '#fb923c',
-    title: 'KŌHI — Specialty Coffee Bar',
+    year: '2026',
+    title: 'KŌHI — Coffee Shop Ordering',
     preview: '/previews/cafe.jpg',
-    stack: ['JavaScript', 'Bento UI', 'Cart & QR Checkout', 'UA / EN'],
-    roleUk: 'Вебменю кав’ярні та QR-замовлення до столика',
-    roleEn: 'Coffee Shop Storefront & QR Table Ordering',
-    summaryUk:
-      'Яскравий вебзастосунок міської кав’ярні: bento-вітрина напоїв і випічки, кастомізація молока/об’єму, кошик з промокодами та оплата за номером столика.',
-    summaryEn:
-      'Warm bento-grid storefront for an urban espresso bar with drink customization, slide-over cart, table QR checkout, and order history.',
-    bulletsUk: [
-      'Каталог із фільтрами категорій (еспресо-бар, фільтр, матча, випічка, зерно) та вибором опцій напою',
-      'Інтерактивний кошик із збереженням замовлень, вибором столика або самовивозу та симуляцією mono-оплати',
-      'Адаптивний інтерфейс для замовлення зі смартфона за QR-кодом у закладі (UA / EN)',
+    stack: ['JavaScript', 'E-Commerce Cart', 'QR Table Order', 'UA / EN'],
+    typeUk: 'Вебменю кав’ярні та онлайн-замовлення',
+    typeEn: 'Coffee Bar Storefront & QR Table Checkout',
+    shortUk:
+      'Вебзастосунок міської кав’ярні з bento-каталогом напоїв і випічки, кастомізацією замовлення, кошиком та оплатою за номером столика.',
+    shortEn:
+      'Specialty coffee bar web app with customizable drink modifiers, slide-over cart, promo codes, and QR table checkout.',
+    detailsUk: [
+      'Фільтрація меню за категоріями та вибір молока, розміру й додатків для кожного напою',
+      'Кошик зі збереженням стану, вибором номера столика або самовивозу та генерацією чека замовлення',
+      'Зручна мобільна навігація під QR-меню в закладі та перемикач UA / EN',
     ],
-    bulletsEn: [
-      'Filterable menu across espresso, pour-over, matcha, bakery, and retail beans with modifier options',
-      'Persistent cart drawer supporting table-number delivery, pickup timing, and instant checkout receipt',
-      'Mobile-first layout engineered for fast in-cafe QR scanning (UA / EN)',
+    detailsEn: [
+      'Category filters and per-drink modifiers (milk, size, extras) in a clean bento grid',
+      'Persistent cart drawer supporting dine-in table numbers, pickup slots, and instant order receipts',
+      'Mobile-first UX built for QR table scanning with UA / EN localization',
     ],
-    resultUk: 'Повний цикл e-commerce замовлення від меню до чека оплати',
-    resultEn: 'Complete hospitality ordering flow from menu browse to table receipt',
     links: [
       {
-        labelUk: 'Відкрити KŌHI ↗',
-        labelEn: 'Open KŌHI ↗',
+        labelUk: 'Відкрити сайт ↗',
+        labelEn: 'Open Site ↗',
         href: '/demos/cafe/index.html',
         kind: 'live',
       },
@@ -502,312 +499,161 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'market',
-    num: '14',
     cat: 'web',
-    accent: '#60a5fa',
+    year: '2025',
     title: 'Roblox Item Market',
     preview: '/previews/market.jpg',
-    stack: ['React', 'TypeScript', 'Catalog Filters', 'Price Analytics'],
-    roleUk: 'Ігровий маркетплейс та каталог предметів',
-    roleEn: 'Gaming Item Marketplace & Demand Tracker',
-    summaryUk:
-      'Вебплатформа для пошуку, оцінки ліквідності та купівлі внутрішньоігрових предметів зі швидкими фільтрами рідкісності, ціни й трендів попиту.',
-    summaryEn:
-      'Fast web marketplace for browsing, filtering, and evaluating in-game items with rarity tiers, price trends, and instant cart management.',
-    bulletsUk: [
-      'Миттєвий клієнтський пошук і сортування сотень позицій без затримок перезавантаження',
-      'Індикатори попиту, рідкісності та динаміки вартості кожного предмета',
-      'Адаптивна вітрина з підключенням профілю та швидким оформленням угоди',
+    stack: ['React', 'TypeScript', 'Search & Filters', 'Demand Stats'],
+    typeUk: 'Маркетплейс ігрових предметів',
+    typeEn: 'Gaming Item Marketplace',
+    shortUk:
+      'Каталог ігрових предметів зі швидким пошуком, фільтрацією за рідкісністю й ціною та індикаторами ринкового попиту.',
+    shortEn:
+      'In-game item catalog and marketplace with instant search, rarity/price filters, and demand analytics.',
+    detailsUk: [
+      'Миттєва фільтрація й сортування каталогу на клієнті без перезавантажень',
+      'Картки предметів з оцінкою ліквідності, рідкісності та динаміки ціни',
+      'Адаптивний інтерфейс на React + TypeScript, задеплоєний на Vercel',
     ],
-    bulletsEn: [
-      'Zero-latency client search and multi-parameter sorting across item rarities and categories',
-      'Demand badges and valuation metrics helping traders spot liquid items quickly',
-      'Responsive storefront deployed on Vercel',
+    detailsEn: [
+      'Zero-latency client filtering and multi-criteria sorting across item tiers',
+      'Item cards displaying demand indicators, rarity badges, and price metrics',
+      'Responsive React + TypeScript storefront hosted on Vercel',
     ],
-    resultUk: 'Живий деплой маркетплейсу на Vercel',
-    resultEn: 'Live responsive marketplace build hosted on Vercel',
     links: [
       {
-        labelUk: 'Відкрити маркетплейс ↗',
-        labelEn: 'Open Marketplace ↗',
+        labelUk: 'Відкрити сайт ↗',
+        labelEn: 'Live App ↗',
         href: 'https://roblox-market-weld.vercel.app/',
         kind: 'live',
       },
     ],
   },
-  {
-    id: 'void',
-    num: '15',
-    cat: 'web',
-    accent: '#a3e635',
-    title: 'VOID.OS — Plot Grid',
-    preview: '/previews/void.jpg',
-    stack: ['React', 'Canvas / WebGL', 'Web3 State', 'Activity Ledger'],
-    roleUk: 'Інтерактивна карта цифрових ділянок',
-    roleEn: 'Interactive Digital Plot Map & Ledger',
-    summaryUk:
-      'Вебсистема у стилі термінала для перегляду, захоплення (claim) та кастомізації координатних ділянок на інтерактивній спіральній карті.',
-    summaryEn:
-      'Terminal-styled spatial web app where users inspect coordinates, claim plots on an interactive spiral map, and track live ledger mutations.',
-    bulletsUk: [
-      'Масштабована інтерактивна карта лотів із миттєвим інспектором координат і власника',
-      'Публічний журнал подій (Activity Ledger), що фіксує кожну зміну стану ділянки',
-      'Висококонтрастний кібер-інтерфейс з миттєвим відгуком на наведення й кліки',
-    ],
-    bulletsEn: [
-      'Zoomable interactive coordinate map with live lot inspector and ownership metadata',
-      'Real-time mutation ledger logging claims, transfers, and coordinate updates',
-      'Crisp terminal UI engineered for instant spatial navigation',
-    ],
-    resultUk: 'Публічний інтерактивний білд на Vercel',
-    resultEn: 'Live interactive spatial web app on Vercel',
-    links: [
-      {
-        labelUk: 'Відкрити VOID.OS ↗',
-        labelEn: 'Open VOID.OS ↗',
-        href: 'https://ashy-gamma-42.vercel.app/',
-        kind: 'live',
-      },
-    ],
-  },
 ]
 
-export const STACK_GROUPS = [
-  {
-    labelUk: 'Фронтенд & 3D',
-    labelEn: 'Frontend & 3D',
-    items: ['React 19', 'TypeScript', 'Next.js', 'Three.js / WebGL', 'Chrome Extensions MV3'],
-  },
-  {
-    labelUk: 'Боти, Фінанси & Бекенд',
-    labelEn: 'Bots, Finance & Backend',
-    items: ['Python', 'aiogram 3', 'FastAPI', 'PostgreSQL / SQLAlchemy', 'TON / Solana / EVM'],
-  },
-  {
-    labelUk: 'Парсинг & Автоматизація',
-    labelEn: 'Scraping & Automation',
-    items: ['Playwright', 'PDF / XLSX / OCR Парсери', 'SerpApi & REST', 'Windows Desktop (PyInstaller)'],
-  },
+export const STACK_LIST = [
+  'Python',
+  'aiogram 3',
+  'Telegram Mini Apps',
+  'FastAPI',
+  'TypeScript',
+  'React / Next.js',
+  'PostgreSQL / SQLite',
+  'Playwright / Parsers',
+  'TON / Solana / Web3',
+  'Chrome Extensions MV3',
+  'Three.js / WebGL',
+  'Windows Desktop Apps',
 ]
 
 export const DICT = {
   uk: {
-    docTitle: 'MYDANCHIK — Веброзробка, Фінанс-боти та Автоматизація',
-    statusBadge: 'ВІДКРИТИЙ ДО ЗАМОВЛЕНЬ · ВІДПОВІДАЮ ЗА 15 ХВ',
-    navWorks: 'Кейси (15)',
-    navWhat: 'Що роблю',
-    navProcess: 'Як працюємо',
-    navFaq: 'FAQ',
-    navCta: 'Написати в Telegram ↗',
-    heroKicker: 'FULL-STACK РОЗРОБНИК · МІША (MYDANCHIK)',
-    heroLine1: 'Збираю продукти,',
-    heroLine2: 'ботів і софт, які',
-    heroHighlight: 'реально працюють',
-    heroLead:
-      'Вебзастосунки на React/Next.js, фінансові та платіжні Telegram-боти (ФОП-бухгалтерія, TON-білінг, CRM), парсери маркетплейсів, Chrome-розширення й програми під Windows. Від ідеї — до готового інструменту з чистим кодом.',
-    ctaPrimary: 'Дивитися всі 15 проєктів ↓',
-    ctaSecondary: 'Обговорити задачу в TG ↗',
-    quickStats: [
-      { val: '5+ років', lbl: 'комерційної розробки' },
-      { val: '25+ білдів', lbl: 'запущено під клієнтів' },
-      { val: '2–7 днів', lbl: 'середній старт MVP / бота' },
-      { val: 'Git + Live', lbl: 'реальні демо без заглушок' },
+    docTitle: 'MYDANCHIK — Веброзробка, Telegram-боти та Автоматизація',
+    avail: 'Відкритий до проєктів',
+    navProjects: 'Проєкти',
+    navServices: 'Спеціалізація',
+    navContact: 'Контакти',
+    navTg: 'Telegram ↗',
+    heroRole: 'Міша · Full-Stack розробник (MYDANCHIK)',
+    heroTitle: 'Розробляю Telegram-ботів, Mini Apps, вебзастосунки та інструменти автоматизації.',
+    heroSub:
+      'Працюю напряму без посередників: фінансові боти для ФОП і бізнесу, платіжні системи в TON, парсери даних, браузерні розширення Chrome та десктопний софт. Нижче — реальні скріншоти, опис архітектури та посилання на мої проєкти.',
+    btnWorks: 'Переглянути роботи',
+    btnWrite: 'Написати в Telegram ↗',
+    metrics: [
+      { v: '5+ років', l: 'практичного досвіду' },
+      { v: '25+ проєктів', l: 'запущено в продакшн' },
+      { v: '16 кейсів', l: 'детально розібрано нижче' },
     ],
-    whatKicker: '01 // СПЕЦІАЛІЗАЦІЯ',
-    whatTitle: 'Зрозуміло, що саме я можу для вас зібрати',
-    pillars: [
-      {
-        tag: 'TELEGRAM & FINTECH',
-        title: 'Фінансові, платіжні та CRM-боти',
-        desc: 'Автоматизація обліку ФОП (розбір PDF/Excel виписок банків і чеків ПРРО у готову Книгу доходів), прийом криптооплат у TON/USDT з Mini App, боти техпідтримки та контролю змін команди.',
-        chips: ['aiogram 3', 'Telegram Mini Apps', 'Monobank / NovaPay PDF', 'TON / USDT Billing'],
-      },
-      {
-        tag: 'WEB & 3D INTERFACES',
-        title: 'Сайти, маркетплейси та вебзастосунки',
-        desc: 'Швидкі продуктові сайти, e-commerce вітрини з кошиком і QR-оплатою, аналітичні дашборди та інтерактивні 3D/WebGL-сцени з високою конверсією.',
-        chips: ['React & Next.js', 'TypeScript', 'Three.js / WebGL', 'Адмін-панелі'],
-      },
-      {
-        tag: 'PARSERS, EXTENSIONS & APPS',
-        title: 'Парсери даних, Chrome-розширення й ПК-софт',
-        desc: 'Збір і скоринг товарів із маркетплейсів (eBay, DEX, каталоги) з обходом блокувань, браузерні розширення Chrome (Side Panel, Web3-сканери) та настільні утиліти під Windows.',
-        chips: ['Playwright / SerpApi', 'Chrome MV3', 'Python Desktop', 'REST / ETL'],
-      },
-    ],
-    worksKicker: '02 // ПОРТФОЛІО З ДЕТАЛЬНИМ РОЗБОРОМ',
-    worksTitle: 'Реальні проєкти, код і живі білди',
-    worksSub:
-      'Кожна робота нижче має детальний опис задачі, стеку та реалізованих функцій. У всіх вебпроєктів, розширень і програм є пряме посилання на живий сайт або GitHub.',
-    catAll: 'Усі проєкти',
-    catBots: 'TG Боти & Фінанси',
+    worksHeading: 'Реальні проєкти',
+    worksNote:
+      'Натисніть на будь-яку картку, щоб відкрити великий скріншот і повний технічний розбір. Закриті клієнтські Telegram-боти показані зі справжніми робочими екранами та таблицями без публічного лінка на приватний бот замовника.',
+    catAll: 'Усі',
+    catTg: 'Telegram Боти & Mini Apps',
     catWeb: 'Вебзастосунки',
-    catExt: 'Chrome Розширення',
-    catApp: 'Windows Програми',
-    lblResult: 'Результат:',
-    btnDetails: 'Детальніше про кейс',
-    botPrivateBadge: 'Приватний клієнтський Telegram-бот',
-    processKicker: '03 // ПРОЦЕС БЕЗ БЮРОКРАТІЇ',
-    processTitle: 'Як ми запускаємо проєкт за 4 кроки',
-    steps: [
+    catExt: 'Розширення Chrome',
+    catApp: 'Програми Windows',
+    privateBot: 'Приватний клієнтський бот',
+    moreBtn: 'Деталі кейсу',
+    srvHeading: 'Що саме я розробляю',
+    services: [
       {
-        n: '01',
-        t: 'Короткий бриф у Telegram',
-        d: 'Ви описуєте задачу своїми словами або кидаєте приклад. За 15–30 хвилин фіксуємо функціонал, фінальну вартість і точний термін.',
+        num: '01',
+        title: 'Telegram-боти та Mini Apps',
+        text: 'Фінансовий облік і парсинг банківських PDF/Excel виписок (Monobank, ПриватБанк, NovaPay, ПРРО → Excel), прийом оплат у TON/CryptoBot, внутрішні боти керування змінами й командами, ігрові та сервісні Mini Apps.',
       },
       {
-        n: '02',
-        t: 'Робочий прототип / MVP',
-        d: 'Замість довгих презентацій швидко збираю тестовий білд або демо-бота, який вже можна поклікати й перевірити на реальних даних.',
+        num: '02',
+        title: 'Вебзастосунки та сайти',
+        text: 'Продуктові сайти, інтернет-магазини з кошиком і QR-замовленням, маркетплейси, особисті кабінети, адмін-панелі та інтерактивні 3D-інтерфейси на React, Next.js і TypeScript.',
       },
       {
-        n: '03',
-        t: 'Чистий код, тести й деплой',
-        d: 'Доводжу логіку, обробку помилок та UI до продакшену, налаштовую сервер / Vercel / БД та інтеграції з API.',
-      },
-      {
-        n: '04',
-        t: 'Передача ключів і підтримка',
-        d: 'Віддаю повний репозиторій з кодом, зрозумілу інструкцію й залишаюся на зв’язку для доопрацювань та масштабування.',
+        num: '03',
+        title: 'Парсери, розширення та ПК-софт',
+        text: 'Автоматичний збір і оцінка даних із маркетплейсів (eBay, DEX, каталоги), браузерні розширення Chrome (Popup, Side Panel, оверлеї) та настільні утиліти під Windows на Python.',
       },
     ],
-    faqKicker: '04 // ВІДПОВІДІ',
-    faqTitle: 'Часті питання перед стартом',
-    faqs: [
-      {
-        q: 'Чи можна замовити фінансового бота під мій банк або CRM?',
-        a: 'Так. Я вже реалізовував парсери виписок Monobank, PrivatBank, A-Bank, PUMB, NovaPay та фіскальних чеків ПРРО з вивантаженням у Excel, Google Sheets або вашу БД. Адаптую формули й категорії під ваш бізнес.',
-      },
-      {
-        q: 'Чому у деяких Telegram-ботів немає публічного посилання на клієнтський бот?',
-        a: 'Фінансові та внутрішні операційні боти працюють із банківськими виписками й закритими робочими групами замовників (доступ за білим списком ID). Спеціально для портфоліо я зібрав інтерактивні вебсимулятори цих ботів, щоб ви могли безпечно протестувати їхню логіку.',
-      },
-      {
-        q: 'Скільки часу займає розробка?',
-        a: 'Парсер, лендінг або стандартний Telegram-бот — 2–5 днів. Складний бот із білінгом/Mini App, браузерне розширення або повноцінний вебзастосунок — від 1 до 2.5 тижнів.',
-      },
-      {
-        q: 'Чи передаєте ви вихідний код?',
-        a: 'Обов’язково. Ви отримуєте 100% вихідного коду в Git, доступи до сервера/хостингу та документацію з запуску.',
-      },
-    ],
-    contactKicker: '05 // ПРЯМИЙ ЗВ’ЯЗОК',
-    contactTitle: 'Потрібен бот, сайт, парсер чи автоматизація?',
-    contactDesc:
-      'Напишіть мені в Telegram @mydanchik_o — відповім особисто, підкажу найкраще технічне рішення і назву чесну оцінку.',
-    modalArch: 'Що реалізовано всередині:',
-    modalStack: 'Технології:',
-    modalClose: 'Закрити ✕',
-    repoSource: 'Код цього портфоліо (GitHub) ↗',
+    contactHeading: 'Обговорити задачу',
+    contactText:
+      'Опишіть задачу в Telegram кількома реченнями — відповім особисто, запропоную технічне рішення і назву точний термін та бюджет.',
+    modalInside: 'Що реалізовано в проєкті',
+    modalStack: 'Стек технологій',
+    modalClose: 'Закрити',
+    repoLink: 'Код портфоліо',
   },
   en: {
-    docTitle: 'MYDANCHIK — Web Apps, Finance Telegram Bots & Automation',
-    statusBadge: 'AVAILABLE FOR PROJECTS · REPLIES WITHIN 15 MIN',
-    navWorks: 'Case Studies (15)',
-    navWhat: 'Capabilities',
-    navProcess: 'How I Work',
-    navFaq: 'FAQ',
-    navCta: 'Message on Telegram ↗',
-    heroKicker: 'FULL-STACK ENGINEER · MISHA (MYDANCHIK)',
-    heroLine1: 'I engineer web apps,',
-    heroLine2: 'bots & software that',
-    heroHighlight: 'ship and perform',
-    heroLead:
-      'React/Next.js web applications, financial & crypto-billing Telegram bots (bank statement parsers, tax ledgers, TON Mini Apps, SLA CRM), marketplace scrapers, Chrome extensions, and Windows desktop tools.',
-    ctaPrimary: 'Explore all 15 case studies ↓',
-    ctaSecondary: 'Discuss your task on TG ↗',
-    quickStats: [
-      { val: '5+ Years', lbl: 'hands-on production engineering' },
-      { val: '25+ Builds', lbl: 'shipped for real workflows' },
-      { val: '2–7 Days', lbl: 'typical MVP / bot turnaround' },
-      { val: 'Git + Live', lbl: 'verifiable code & live apps' },
+    docTitle: 'MYDANCHIK — Web Apps, Telegram Bots & Automation',
+    avail: 'Available for projects',
+    navProjects: 'Work',
+    navServices: 'Capabilities',
+    navContact: 'Contact',
+    navTg: 'Telegram ↗',
+    heroRole: 'Misha · Full-Stack Developer (MYDANCHIK)',
+    heroTitle: 'I build Telegram bots, Mini Apps, web applications, and automation software.',
+    heroSub:
+      'Direct engineering without agency overhead: financial & statement-parsing bots, TON payment Mini Apps, marketplace scrapers, Chrome extensions, and Windows utilities. Below are real screenshots, architecture breakdowns, and live links.',
+    btnWorks: 'View projects',
+    btnWrite: 'Message on Telegram ↗',
+    metrics: [
+      { v: '5+ years', l: 'production experience' },
+      { v: '25+ builds', l: 'shipped for clients' },
+      { v: '16 cases', l: 'documented below' },
     ],
-    whatKicker: '01 // CAPABILITIES',
-    whatTitle: 'Clear, end-to-end engineering across 3 core areas',
-    pillars: [
-      {
-        tag: 'TELEGRAM & FINTECH',
-        title: 'Financial, Billing & Team CRM Bots',
-        desc: 'Automated accounting bots (parsing PDF/XLSX bank statements & POS receipts into formula-ready Excel tax books), on-chain TON/USDT subscription Mini Apps, SLA support queues, and shift trackers.',
-        chips: ['aiogram 3', 'Telegram Mini Apps', 'Bank PDF / OCR', 'TON / USDT Billing'],
-      },
-      {
-        tag: 'WEB & 3D INTERFACES',
-        title: 'Web Applications, Storefronts & 3D UI',
-        desc: 'Fast product sites, e-commerce menus with cart & QR checkout, real-time analytics terminals, and interactive Three.js/WebGL experiences.',
-        chips: ['React & Next.js', 'TypeScript', 'Three.js / WebGL', 'Admin Dashboards'],
-      },
-      {
-        tag: 'PARSERS, EXTENSIONS & APPS',
-        title: 'Scrapers, Chrome Extensions & PC Apps',
-        desc: 'Marketplace deal parsers (eBay, DEX, gaming catalogs) with anti-ban & scoring, Chrome MV3 extensions (Side Panels, X/Twitter overlays), and native Windows utilities in Python.',
-        chips: ['Playwright / SerpApi', 'Chrome MV3', 'Python Desktop', 'REST / ETL'],
-      },
-    ],
-    worksKicker: '02 // DETAILED CASE STUDIES',
-    worksTitle: 'Shipped software, live apps & source code',
-    worksSub:
-      'Every project below breaks down the problem, architecture, and stack. Every web app, browser extension, and desktop utility links directly to its live deployment or GitHub repository.',
-    catAll: 'All Projects',
-    catBots: 'TG Bots & Finance',
+    worksHeading: 'Selected work',
+    worksNote:
+      'Click any card to inspect the full-size screenshot and technical breakdown. Private client Telegram bots show real production screens and generated ledgers without exposing private company bot links.',
+    catAll: 'All',
+    catTg: 'Telegram Bots & Mini Apps',
     catWeb: 'Web Apps',
     catExt: 'Chrome Extensions',
-    catApp: 'Desktop Apps',
-    lblResult: 'Outcome:',
-    btnDetails: 'Full breakdown',
-    botPrivateBadge: 'Private Client Telegram Bot',
-    processKicker: '03 // ZERO-FLUFF WORKFLOW',
-    processTitle: 'From brief to production in 4 clear steps',
-    steps: [
+    catApp: 'Windows Apps',
+    privateBot: 'Private client bot',
+    moreBtn: 'Case details',
+    srvHeading: 'Core capabilities',
+    services: [
       {
-        n: '01',
-        t: 'Direct Telegram Brief',
-        d: 'Share your task or reference in plain words. Within 15–30 minutes we lock the scope, fixed price, and delivery date.',
+        num: '01',
+        title: 'Telegram Bots & Mini Apps',
+        text: 'Automated accounting bots (parsing bank PDF/XLSX statements & POS receipts into Excel tax books), TON & CryptoBot payment flows, multi-group team shift management bots, and full-stack Telegram Mini Apps.',
       },
       {
-        n: '02',
-        t: 'Clickable MVP / Prototype',
-        d: 'No weeks of silence — I spin up a working build or test bot early so you can verify real data flow right away.',
+        num: '02',
+        title: 'Web Applications & Storefronts',
+        text: 'Fast product websites, e-commerce menus with cart & QR checkout, marketplaces, admin dashboards, and interactive Three.js / WebGL interfaces built with React, Next.js, and TypeScript.',
       },
       {
-        n: '03',
-        t: 'Hardening & Cloud Deploy',
-        d: 'Edge-case handling, clean UI polish, database setup, API integrations, and production deployment on your VPS or Vercel.',
-      },
-      {
-        n: '04',
-        t: 'Full Code Handover & Support',
-        d: 'You get 100% of the Git repository, clear admin instructions, and direct post-launch support.',
+        num: '03',
+        title: 'Scrapers, Extensions & Desktop Tools',
+        text: 'Automated marketplace parsers and deal scorers (eBay, DEX, catalogs), Chrome MV3 extensions (Popup, Side Panel, X/Twitter overlays), and native Windows desktop utilities in Python.',
       },
     ],
-    faqKicker: '04 // ANSWERS',
-    faqTitle: 'Common questions before we start',
-    faqs: [
-      {
-        q: 'Can you build a custom finance or statement-parsing bot for our bank or ERP?',
-        a: 'Yes. I have built multi-bank PDF/XLSX/OCR parsers (Monobank, PrivatBank, NovaPay, acquiring registries, POS receipts) exporting to Excel, Google Sheets, or PostgreSQL. All rules and formulas are tailored to your accounting workflow.',
-      },
-      {
-        q: 'Why don’t private Telegram bots link directly to the client’s production @bot?',
-        a: 'Financial accounting and internal shift-management bots handle sensitive bank statements and private company groups gated by Telegram user IDs. I provide interactive browser simulators so you can test their exact workflows safely.',
-      },
-      {
-        q: 'What is the typical delivery timeline?',
-        a: 'A scraper, landing page, or focused Telegram bot ships in 2–5 days. Complex crypto-billing Mini Apps, Chrome extensions, or full-stack web apps take 1–2.5 weeks.',
-      },
-      {
-        q: 'Do I own the full source code?',
-        a: '100%. Every project includes complete Git repository ownership, deployment configs, and setup documentation.',
-      },
-    ],
-    contactKicker: '05 // DIRECT CONTACT',
-    contactTitle: 'Need a bot, web app, scraper, or custom tool?',
-    contactDesc:
-      'Drop a message on Telegram @mydanchik_o — I reply personally with a concrete architecture proposal, timeline, and estimate.',
-    modalArch: 'Key engineering highlights:',
-    modalStack: 'Tech stack:',
-    modalClose: 'Close ✕',
-    repoSource: 'Portfolio Source (GitHub) ↗',
+    contactHeading: 'Start a conversation',
+    contactText:
+      'Send a short description of your task on Telegram — I reply directly with a clear technical plan, timeline, and fixed estimate.',
+    modalInside: 'What was built',
+    modalStack: 'Technology stack',
+    modalClose: 'Close',
+    repoLink: 'Portfolio source',
   },
 } as const
 
