@@ -1,72 +1,259 @@
 <!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Support Bot Demo</title>
-    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet" />
-    <style>
-      body { margin: 0; background: #050505; color: #eee; font-family: VT323, monospace; }
-      .wrap { max-width: 780px; margin: 0 auto; padding: 24px 16px; }
-      h1 { font-family: 'Press Start 2P', monospace; font-size: 14px; line-height: 1.5; }
-      .card { border: 2px solid #fff; padding: 14px; margin: 12px 0; }
-      .row { display: flex; gap: 8px; flex-wrap: wrap; }
-      button, a.btn {
-        border: 2px solid #fff; background: #fff; color: #000; font-family: 'Press Start 2P', monospace;
-        font-size: 9px; padding: 10px 12px; cursor: pointer; text-decoration: none;
-      }
-      a.ghost { background: transparent; color: #fff; }
-      #chat { min-height: 160px; white-space: pre-wrap; color: #9fe7b4; font-size: 20px; }
-      .muted { color: #aaa; font-size: 20px; }
-      .ticket { border: 1px solid #444; padding: 8px; margin-top: 8px; }
-    </style>
-  </head>
-  <body>
-    <div class="wrap">
-      <a class="btn ghost" href="/">← BACK</a>
-      <h1>SUPPORT / CRM BOT</h1>
-      <p class="muted">Демо бота поддержки: тикеты, статусы, ответ админа.</p>
-      <div class="card row">
-        <button type="button" data-a="new">NEW TICKET</button>
-        <button type="button" data-a="status">STATUS</button>
-        <button type="button" data-a="reply">ADMIN REPLY</button>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Team Ops, Shifts &amp; CRM Support Bot — Зміни, тікети та контроль команд</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090c;
+      --panel: #13141a;
+      --panel2: #191b23;
+      --line: #272a36;
+      --fg: #f5f5f2;
+      --mute: #8d909e;
+      --green: #ebff09;
+      --purple: #c4b5fd;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --font: "Onest", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14.5px; line-height: 1.5; }
+    button, a { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-decoration: none; }
+    .shell { max-width: 1220px; margin: 0 auto; padding: 20px 20px 48px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .icon { width: 38px; height: 38px; border-radius: 12px; background: var(--purple); color: #120d24; font-weight: 700; display: grid; place-items: center; font-size: 17px; }
+    .brand h1 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+    .brand small { display: block; color: var(--mute); font-size: 12.5px; }
+    .top-right { display: flex; align-items: center; gap: 10px; }
+    .lang { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
+    .lang button { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--mute); }
+    .lang button.on { background: var(--green); color: #0b0b0b; }
+    .back { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 13.5px; color: #ccc; }
+    .back:hover { border-color: var(--green); color: #fff; }
+
+    .layout { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 22px; margin-top: 22px; align-items: start; }
+    @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
+
+    .chat { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; height: 590px; }
+    .chat-head { padding: 14px 18px; background: var(--panel2); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .feed { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 88%; padding: 10px 14px; border-radius: 15px; font-size: 13.5px; line-height: 1.45; }
+    .msg.bot { align-self: flex-start; background: var(--panel2); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+    .msg.user { align-self: flex-end; background: var(--purple); color: #110c22; font-weight: 600; border-bottom-right-radius: 4px; }
+    .kb { padding: 12px; background: var(--panel2); border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kb button { padding: 9px 10px; border-radius: 11px; background: #232634; border: 1px solid #32364a; font-size: 12.5px; font-weight: 500; }
+    .kb button:hover { border-color: var(--purple); }
+    .kb button.wide { grid-column: 1 / -1; background: var(--green); color: #0b0b0b; border-color: var(--green); font-weight: 600; }
+
+    .board { display: grid; gap: 18px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .metric { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+    .metric span { font-size: 12px; color: var(--mute); display: block; margin-bottom: 4px; }
+    .metric b { font-size: 23px; font-weight: 600; }
+
+    .panel-card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+    .panel-card h2 { font-size: 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .shifts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .shifts, .metrics { grid-template-columns: 1fr; } }
+    .shift { padding: 12px 14px; border-radius: 14px; background: var(--panel2); border: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .shift b { display: block; font-size: 13.5px; }
+    .shift small { color: var(--mute); font-size: 12px; }
+    .dot-pill { padding: 3px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 600; }
+    .on-shift { background: #064e3b; color: #6ee7b7; }
+    .wait-shift { background: #451a03; color: #fcd34d; }
+
+    .tickets { display: grid; gap: 10px; }
+    .ticket { padding: 13px 15px; border-radius: 14px; background: var(--panel2); border: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .ticket-act { padding: 6px 13px; border-radius: 99px; background: #262938; border: 1px solid #3a3f54; font-size: 12px; font-weight: 500; }
+    .ticket-act:hover { background: var(--green); color: #0b0b0b; border-color: var(--green); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="icon">⚡</span>
+        <div>
+          <h1 data-i="title">Team Shifts &amp; Support CRM Bot</h1>
+          <small data-i="sub">aiogram + SQLAlchemy · Контроль змін у групах, пінг присутності, SLA-тікети підтримки та звіти адмінів</small>
+        </div>
       </div>
-      <div class="card" id="chat">bot: /help — создай тикет</div>
-      <div class="card" id="board"></div>
+      <div class="top-right">
+        <div class="lang">
+          <button type="button" data-lang="uk" class="on">UK</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a class="back" href="/" data-i="back">← Портфоліо</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="chat">
+        <div class="chat-head">
+          <div>
+            <b>@ops_shift_crm_bot</b>
+            <span style="display:block;font-size:12px;color:var(--ok)">● 14 groups monitored · SLA active</span>
+          </div>
+          <span style="font-size:11.5px;color:var(--mute);font-family:monospace">FSM + AsyncPG</span>
+        </div>
+        <div class="feed" id="feed"></div>
+        <div class="kb">
+          <button type="button" data-act="ping">📣 Перекличка зміни</button>
+          <button type="button" data-act="ticket">🎫 Новий тікет клієнта</button>
+          <button type="button" data-act="resolve">✅ Закрити тікет</button>
+          <button type="button" data-act="report">📊 Звіт за зміну</button>
+          <button type="button" class="wide" data-act="checkin">👋 Відмітитися на зміні (Check-in)</button>
+        </div>
+      </section>
+
+      <section class="board">
+        <div class="metrics">
+          <div class="metric"><span data-i="m1">Операторів на лінії</span><b id="m-online">3 / 4</b></div>
+          <div class="metric"><span data-i="m2">Відкриті SLA-тікети</span><b id="m-tickets" style="color:var(--green)">2</b></div>
+          <div class="metric"><span data-i="m3">Середній час відповіді</span><b style="color:var(--ok)">1m 42s</b></div>
+        </div>
+
+        <div class="panel-card">
+          <h2><span data-i="shTitle">Активна зміна (08:00–16:00 UTC+2)</span><span style="font-size:12px;color:var(--mute)">Auto-reminder: 15m</span></h2>
+          <div class="shifts" id="shifts-box"></div>
+        </div>
+
+        <div class="panel-card">
+          <h2><span data-i="tkTitle">Черга звернень у Telegram-підтримку</span></h2>
+          <div class="tickets" id="tickets-box"></div>
+        </div>
+      </section>
     </div>
-    <script>
-      let id = 1042
-      let open = false
-      const chat = document.getElementById('chat')
-      const board = document.getElementById('board')
-      const render = () => {
-        board.innerHTML = open
-          ? `<div class="ticket"><b>#${id}</b> · OPEN<br/>тема: не приходит оплата<br/>priority: HIGH</div>`
-          : '<div class="ticket">тикетов нет</div>'
+  </div>
+
+  <script>
+    let lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "uk";
+    const feed = document.getElementById("feed");
+    const staff = [
+      { user: "@dmytro_ops", role: "Team Lead", status: "on" },
+      { user: "@iryna_sup", role: "Support L2", status: "on" },
+      { user: "@maks_chat", role: "Operator", status: "wait" },
+      { user: "@olena_crm", role: "Billing Ops", status: "on" }
+    ];
+    let tickets = [
+      { id: 1084, user: "@client_ua", topicUk: "Затримка вебхука оплати замовлення #4912", topicEn: "Order #4912 webhook confirmation delay", open: true },
+      { id: 1085, user: "@store_partner", topicUk: "Підключення API-ключа для парсера залишків", topicEn: "API key setup for inventory parser", open: true }
+    ];
+
+    const COPY = {
+      uk: {
+        title: "Team Shifts & Support CRM Bot",
+        sub: "aiogram + SQLAlchemy · Контроль змін у групах, пінг присутності, SLA-тікети підтримки та звіти адмінів",
+        back: "← Портфоліо",
+        m1: "Операторів на лінії", m2: "Відкриті SLA-тікети", m3: "Середній час відповіді",
+        shTitle: "Активна зміна (08:00–16:00 UTC+2)", tkTitle: "Черга звернень у Telegram-підтримку",
+        welcome: "👋 Бот контролю змін та CRM-підтримки активний.\nВін автоматично пінгує операторів за розкладом змін, приймає заявки клієнтів у гілки форуму та рахує SLA."
+      },
+      en: {
+        title: "Team Shifts & Support CRM Bot",
+        sub: "aiogram + SQLAlchemy · Group shift attendance tracker, automated reminders, SLA support tickets & admin digests",
+        back: "← Portfolio",
+        m1: "Operators Checked-In", m2: "Open SLA Tickets", m3: "Avg First Response",
+        shTitle: "Active Shift Roster (08:00–16:00 UTC+2)", tkTitle: "Live Telegram Support Queue",
+        welcome: "👋 Team Shifts & Support CRM Bot is online.\nAutomates group attendance checks by timezone, routes customer tickets to forum topics, and tracks operator SLA."
       }
-      render()
-      document.querySelectorAll('button[data-a]').forEach((b) => {
-        b.onclick = () => {
-          const a = b.dataset.a
-          if (a === 'new') {
-            open = true
-            id++
-            chat.textContent = `user: /ticket\nbot: тикет #${id} создан\nстатус: OPEN`
-          } else if (a === 'status') {
-            chat.textContent = open
-              ? `bot: #${id} → OPEN · ожидает оператора`
-              : 'bot: активных тикетов нет'
-          } else {
-            if (!open) {
-              chat.textContent = 'bot: сначала создай тикет'
-            } else {
-              open = false
-              chat.textContent = `admin: проверили платёж, всё ок\nbot: #${id} → CLOSED ✅`
-            }
-          }
-          render()
-        }
-      })
-    </script>
-  </body>
+    };
+
+    function say(t, who = "bot") {
+      const d = document.createElement("div");
+      d.className = "msg " + who;
+      d.innerHTML = t.replace(/\n/g, "<br>");
+      feed.appendChild(d);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function render() {
+      const onCount = staff.filter(s => s.status === "on").length;
+      document.getElementById("m-online").textContent = `${onCount} / ${staff.length}`;
+      const openList = tickets.filter(t => t.open);
+      document.getElementById("m-tickets").textContent = String(openList.length);
+
+      document.getElementById("shifts-box").innerHTML = staff.map(s => `
+        <div class="shift">
+          <div><b>${s.user}</b><small>${s.role}</small></div>
+          <span class="dot-pill ${s.status === 'on' ? 'on-shift' : 'wait-shift'}">${s.status === 'on' ? 'CHECKED IN ✓' : 'PING SENT ⏳'}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("tickets-box").innerHTML = openList.length
+        ? openList.map(t => `
+          <div class="ticket">
+            <div>
+              <b>#${t.id} · ${t.user}</b>
+              <div style="font-size:13px;color:#bbb">${lang === "en" ? t.topicEn : t.topicUk}</div>
+            </div>
+            <button type="button" class="ticket-act" data-close="${t.id}">${lang === "en" ? "Resolve ✓" : "Закрити ✓"}</button>
+          </div>
+        `).join("")
+        : `<div style="color:var(--ok);font-size:13.5px;padding:8px 0">${lang === "en" ? "All tickets resolved — inbox zero ✓" : "Усі звернення закрито — черга порожня ✓"}</div>`;
+
+      document.querySelectorAll("[data-close]").forEach(btn => {
+        btn.onclick = () => {
+          const id = Number(btn.dataset.close);
+          const tk = tickets.find(x => x.id === id);
+          if (tk) tk.open = false;
+          render();
+          say(lang === "en" ? `✅ Ticket <b>#${id}</b> resolved & client notified.` : `✅ Тікет <b>#${id}</b> закрито, клієнту надіслано сповіщення.`);
+        };
+      });
+    }
+
+    document.querySelectorAll(".kb button").forEach(b => b.onclick = () => {
+      const a = b.dataset.act;
+      if (a === "ping") {
+        say("/attendance_ping", "user");
+        say(lang === "en"
+          ? "📣 Attendance check sent to 4 operators. Waiting on <b>@maks_chat</b> (auto-escalation in 10m)."
+          : "📣 Перекличку зміни надіслано в групу. Очікуємо відмітку від <b>@maks_chat</b>.");
+      } else if (a === "checkin") {
+        staff[2].status = "on";
+        render();
+        say("👋 @maks_chat натиснув «На зміні»", "user");
+        say(lang === "en" ? "✅ <b>@maks_chat</b> checked in (4/4 operators active)." : "✅ <b>@maks_chat</b> відмітився на зміні (4/4 операторів активні).");
+      } else if (a === "ticket") {
+        const id = 1086 + tickets.length;
+        tickets.unshift({
+          id,
+          user: "@new_lead",
+          topicUk: "Запит інтеграції Telegram-бота з CRM та Google Sheets",
+          topicEn: "Request to integrate Telegram bot with CRM & Google Sheets",
+          open: true
+        });
+        render();
+        say(lang === "en" ? `🎫 New ticket <b>#${id}</b> routed to active shift.` : `🎫 Новий тікет <b>#${id}</b> призначено на активну зміну.`);
+      } else if (a === "resolve") {
+        const first = tickets.find(x => x.open);
+        if (first) { first.open = false; render(); say(`✅ #${first.id} → CLOSED`); }
+        else say(lang === "en" ? "No open tickets left." : "Активних тікетів немає.");
+      } else if (a === "report") {
+        say("/shift_digest", "user");
+        say(lang === "en"
+          ? "📊 <b>Shift Digest</b>\n• Attendance: <b>100%</b>\n• Tickets closed: <b>18</b>\n• SLA compliance: <b>98.4%</b>"
+          : "📊 <b>Звіт за зміну</b>\n• Присутність: <b>100%</b>\n• Закрито тікетів: <b>18</b>\n• Дотримання SLA: <b>98.4%</b>");
+      }
+    });
+
+    function setLang(l) {
+      lang = l;
+      document.documentElement.lang = l;
+      document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === l));
+      document.querySelectorAll("[data-i]").forEach(el => { if (COPY[l][el.dataset.i]) el.textContent = COPY[l][el.dataset.i]; });
+      render();
+    }
+    document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+    setLang(lang);
+    say(COPY[lang].welcome, "bot");
+  </script>
+</body>
 </html>

@@ -1,445 +1,408 @@
 export type Lang = 'uk' | 'en'
+export type ProjectCategory = 'bots' | 'web' | 'ext' | 'app'
 
 export const LANGS: { id: Lang; label: string }[] = [
   { id: 'uk', label: 'UK' },
   { id: 'en', label: 'EN' },
 ]
 
-const dict = {
-  uk: {
-    logoSub: 'DEV // АВТОМАТИЗАЦІЯ',
-    online: '● ONLINE',
-    menu: 'Меню',
-    nav: {
-      home: 'ГОЛОВНА',
-      about: 'ПРО МЕНЕ',
-      stack: 'СТЕК',
-      services: 'ПОСЛУГИ',
-      play: 'ГРА',
-      projects: 'ПРОЄКТИ',
-      contact: 'КОНТАКТ',
-    },
-    hero: {
-      tagline: 'PIXEL DEV PORTFOLIO // v2',
-      lead1: 'Сайти · парсери · Telegram-боти · автоматизація',
-      lead2: 'Від брифу до робочого продукту під бізнес.',
-      projects: 'ПРОЄКТИ',
-      contact: 'КОНТАКТ',
-      scroll: '▼ ДАЛІ',
-      stats: [
-        { b: '20+', s: 'ПРОЄКТІВ' },
-        { b: '5+', s: 'РОКІВ' },
-        { b: '24/7', s: 'НА ЗВʼЯЗКУ' },
-        { b: '100%', s: 'ФОКУС' },
-      ],
-    },
-    about: {
-      head: '01 // ПРО МЕНЕ',
-      who: 'ХТО Я',
-      lead:
-        'Роблю сайти й автоматизацію під бізнес: лендінги, парсери, Telegram-боти, скрипти та внутрішні інструменти. Беру задачу → збираю робочий продукт → віддаю готовим до використання.',
-      tags: [
-        'websites',
-        'parsers & scrapers',
-        'telegram bots',
-        'automation',
-        'scripts & tools',
-      ],
-      viewProjects: 'Дивитись проєкти',
-      writeMe: 'Написати',
-      how: 'ЯК ПРАЦЮЮ',
-      steps: [
-        'Слухаю задачу і фіксую результат',
-        'Збираю MVP / демо під ваш кейс',
-        'Доводжу до стабільної версії',
-        'Передаю з інструкцією і підтримкою',
-      ],
-      meta: [
-        { b: '5+', s: 'років досвіду' },
-        { b: '20+', s: 'проєктів' },
-        { b: '24/7', s: 'на звʼязку' },
-      ],
-    },
-    stack: {
-      head: '02 // TECH STACK',
-      lvl: 'PRODUCTION TOOLKIT',
-      lead: 'Стек під боти, парсинг і автоматизацію — те, чим реально збираю продукти клієнтам.',
-      groups: {
-        core: 'CORE',
-        bots: 'BOTS & API',
-        auto: 'AUTOMATION',
-      },
-    },
-    services: {
-      head: '03 // ПОСЛУГИ',
-      what: 'ЩО РОБЛЮ',
-      run: 'ВІДКРИТИ →',
-      notice:
-        'Нижче — живі продукти й робочі демо з реальних білдів, не заглушки.',
-      items: [
-        {
-          title: 'САЙТИ',
-          text: 'Лендінги, студії, магазини, адмінки. Чистий UX, анімації, адаптовано під бренд клієнта.',
-          href: '/demos/cafe/index.html',
-        },
-        {
-          title: 'ПАРСЕРИ',
-          text: 'Збір даних із сайтів і маркетплейсів. Фільтри, антибан, експорт у таблиці / API.',
-          href: '/demos/ebay/index.html',
-        },
-        {
-          title: 'TG БОТИ',
-          text: 'Боти продажів, підтримки, верифікації, доступу та сповіщень на aiogram.',
-          href: '#contact',
-        },
-        {
-          title: 'СКРИПТИ І ТУЛИ',
-          text: 'CLI, дашборди, карти, адмін-панелі та кастомні IT-інструменти.',
-          href: '/demos/ebay/index.html',
-        },
-      ],
-    },
-    play: {
-      head: '04 // ГРА',
-      badge: 'НА САЙТІ',
-      title: 'VOID BREACH',
-      lore: 'ЛОР',
-      text:
-        'Void Kernel тріснув — і з розлому вилізли тільки монстри: слизні, кажани, черепи, ґолеми. BYTE — піксельний маг із посохом: бродить сайтом, а коли тиснеш ГРАТИ — пірнає в рандомне підземелля, щоб пробити 3 глибини й перезапустити ядро.',
-      play: 'ГРАТИ',
-      open: 'НА ВЕСЬ ЕКРАН',
-      tip: 'WASD · SPACE вогонь. 4 серця зникають при уроні · комбо · фінал — Void Kernel.',
-    },
-    projects: {
-      head: '04 // ПРОЄКТИ',
-      selected: 'ЖИВІ БІЛДИ',
-      active: 'LIVE',
-      demo: 'ВІДКРИТИ',
-      notice:
-        'Тільки робочі продукти: live-додатки з папки «робота» + повноцінні демо (без заглушок).',
-      items: [
-        {
-          id: 'yuzu',
-          title: 'Yuzuha 3D Terminal',
-          text: 'Інтерактивний 3D-термінал і симулятор з анімованим інтерфейсом.',
-          tags: ['3D', 'React', 'Live'],
-        },
-        {
-          id: 'ascent',
-          title: 'MNEMO // ASCENT',
-          text: 'Crypto-noir детектив: спогади як Echoes, механіка WIPE.',
-          tags: ['Game', 'Noir', 'Live'],
-        },
-        {
-          id: 'roblox',
-          title: 'Roblox Market',
-          text: 'Маркетплейс ігрових предметів з каталогом та фільтрами.',
-          tags: ['Market', 'React', 'Live'],
-        },
-        {
-          id: 'ash',
-          title: 'ASH ($ASH) Cathedral',
-          text: 'TON демо-платформа з bonding curve та візуальним сетингом.',
-          tags: ['TON', 'Web3', 'Live'],
-        },
-        {
-          id: 'void',
-          title: 'VOID.OS Board',
-          text: 'Жива карта лотів: claim, ledger, інтерактивна дошка.',
-          tags: ['Web3', 'React', 'Live'],
-        },
-        {
-          id: 'nexus',
-          title: 'NEXUS',
-          text: 'Спільний цифровий персонаж: 128 клітин, 3D honeycomb, публічна памʼять.',
-          tags: ['3D', 'Mind', 'Next'],
-        },
-        {
-          id: 'ebay',
-          title: 'BayFinder eBay',
-          text: 'Live eBay через SerpApi + deal score (ціна, seller trust, shipping).',
-          tags: ['eBay', 'SerpApi', 'Score'],
-        },
-        {
-          id: 'tribal',
-          title: 'INKWARD',
-          text: 'Neo tribal studio: cinematic gallery, body zones, journal, booking.',
-          tags: ['Neo Tribal', 'Studio', 'CMS'],
-        },
-        {
-          id: 'cafe',
-          title: 'KŌHI',
-          text: 'Кавʼярня: меню, кошик, mono-стіл / онлайн-оплата, roast.',
-          tags: ['Cafe', 'Brand', 'Pay'],
-        },
-      ],
-    },
-    contact: {
-      head: '05 // КОНТАКТ',
-      open: 'ВІДКРИТИЙ ДО ЗАДАЧ',
-      title: 'НАПИСАТИ МЕНІ',
-      text: 'Потрібен парсер, бот, сайт або автоматизація? Кидай задачу в Telegram — оцінимо і зберемо робочий інструмент.',
-      mail: 'НАПИСАТИ В TG',
-      prompt: '@mydanchik_o · status ONLINE',
-    },
-    footer: {
-      copy: '© MYDANCHIK',
-      tag: 'PIXEL IT PORTFOLIO',
-      build: 'BUILD: 2026',
-    },
-  },
-  en: {
-    logoSub: 'DEV // AUTOMATION',
-    online: '● ONLINE',
-    menu: 'Menu',
-    nav: {
-      home: 'HOME',
-      about: 'ABOUT',
-      stack: 'STACK',
-      services: 'SERVICES',
-      play: 'PLAY',
-      projects: 'PROJECTS',
-      contact: 'CONTACT',
-    },
-    hero: {
-      tagline: 'PIXEL DEV PORTFOLIO // v2',
-      lead1: 'Websites · parsers · Telegram bots · automation',
-      lead2: 'From brief to a working product for business.',
-      projects: 'PROJECTS',
-      contact: 'CONTACT',
-      scroll: '▼ SCROLL',
-      stats: [
-        { b: '20+', s: 'PROJECTS' },
-        { b: '5+', s: 'YEARS' },
-        { b: '24/7', s: 'REACHABLE' },
-        { b: '100%', s: 'FOCUS' },
-      ],
-    },
-    about: {
-      head: '01 // ABOUT',
-      who: 'WHO I AM',
-      lead:
-        'I build websites and business automation: landings, parsers, Telegram bots, scripts and internal tools. Take a brief → ship a working product → hand it over ready to use.',
-      tags: [
-        'websites',
-        'parsers & scrapers',
-        'telegram bots',
-        'automation',
-        'scripts & tools',
-      ],
-      viewProjects: 'View projects',
-      writeMe: 'Message me',
-      how: 'HOW I WORK',
-      steps: [
-        'Listen to the brief and lock the outcome',
-        'Build an MVP / demo for your case',
-        'Harden it into a stable version',
-        'Hand over with docs and support',
-      ],
-      meta: [
-        { b: '5+', s: 'years experience' },
-        { b: '20+', s: 'projects' },
-        { b: '24/7', s: 'reachable' },
-      ],
-    },
-    stack: {
-      head: '02 // TECH STACK',
-      lvl: 'PRODUCTION TOOLKIT',
-      lead: 'Stack for bots, parsing and automation — what I actually ship for clients.',
-      groups: {
-        core: 'CORE',
-        bots: 'BOTS & API',
-        auto: 'AUTOMATION',
-      },
-    },
-    services: {
-      head: '03 // SERVICES',
-      what: 'WHAT I BUILD',
-      run: 'OPEN →',
-      notice:
-        'Below are live products and working demos from real builds — not stubs.',
-      items: [
-        {
-          title: 'WEBSITES',
-          text: 'Landing pages, studios, shops, admin panels. Clean UX, motion, tailored to the brand.',
-          href: '/demos/cafe/index.html',
-        },
-        {
-          title: 'PARSERS',
-          text: 'Data collection from sites and marketplaces. Filters, anti-ban, export to sheets / API.',
-          href: '/demos/ebay/index.html',
-        },
-        {
-          title: 'TG BOTS',
-          text: 'Sales, support, verification, access and notification bots on aiogram.',
-          href: '#contact',
-        },
-        {
-          title: 'SCRIPTS & TOOLS',
-          text: 'CLI tools, dashboards, maps, admin panels and custom IT utilities.',
-          href: '/demos/ebay/index.html',
-        },
-      ],
-    },
-    play: {
-      head: '04 // PLAY',
-      badge: 'ON SITE',
-      title: 'VOID BREACH',
-      lore: 'LORE',
-      text:
-        'The Void Kernel cracked open — only monsters crawled out: slimes, bats, skulls, golems. BYTE is a pixel mage with a staff: he wanders this site, and when you hit PLAY he drops into a random dungeon to clear 3 depths and reboot the core.',
-      play: 'PLAY',
-      open: 'FULL SCREEN',
-      tip: 'WASD · SPACE fire. 4 hearts vanish on hit · combos · finale is the Void Kernel.',
-    },
-    projects: {
-      head: '04 // PROJECTS',
-      selected: 'LIVE BUILDS',
-      active: 'LIVE',
-      demo: 'OPEN',
-      notice:
-        'Only working products: live apps from the work folder + full demos (no stubs).',
-      items: [
-        {
-          id: 'yuzu',
-          title: 'Yuzuha 3D Terminal',
-          text: 'Interactive 3D terminal and simulator with animated UI.',
-          tags: ['3D', 'React', 'Live'],
-        },
-        {
-          id: 'ascent',
-          title: 'MNEMO // ASCENT',
-          text: 'Crypto-noir detective: memories as Echoes, WIPE mechanic.',
-          tags: ['Game', 'Noir', 'Live'],
-        },
-        {
-          id: 'roblox',
-          title: 'Roblox Market',
-          text: 'In-game items marketplace with catalog and filters.',
-          tags: ['Market', 'React', 'Live'],
-        },
-        {
-          id: 'ash',
-          title: 'ASH ($ASH) Cathedral',
-          text: 'TON demo platform with bonding curve and atmospheric UI.',
-          tags: ['TON', 'Web3', 'Live'],
-        },
-        {
-          id: 'void',
-          title: 'VOID.OS Board',
-          text: 'Live lot map: claim, ledger, interactive board.',
-          tags: ['Web3', 'React', 'Live'],
-        },
-        {
-          id: 'nexus',
-          title: 'NEXUS',
-          text: 'Shared digital character: 128 cells, 3D honeycomb, public memory.',
-          tags: ['3D', 'Mind', 'Next'],
-        },
-        {
-          id: 'ebay',
-          title: 'BayFinder eBay',
-          text: 'Live eBay via SerpApi + deal score (price, seller trust, shipping).',
-          tags: ['eBay', 'SerpApi', 'Score'],
-        },
-        {
-          id: 'tribal',
-          title: 'INKWARD',
-          text: 'Neo tribal studio: cinematic gallery, body zones, journal, booking.',
-          tags: ['Neo Tribal', 'Studio', 'CMS'],
-        },
-        {
-          id: 'cafe',
-          title: 'KŌHI',
-          text: 'Café: menu, cart, mono table / online pay, roast.',
-          tags: ['Cafe', 'Brand', 'Pay'],
-        },
-      ],
-    },
-    contact: {
-      head: '05 // CONTACT',
-      open: 'OPEN FOR TASKS',
-      title: 'MESSAGE ME',
-      text: 'Need a parser, bot, website or automation? Message me on Telegram — we estimate and build a working tool.',
-      mail: 'MESSAGE ON TG',
-      prompt: '@mydanchik_o · status ONLINE',
-    },
-    footer: {
-      copy: '© MYDANCHIK',
-      tag: 'PIXEL IT PORTFOLIO',
-      build: 'BUILD: 2026',
-    },
-  },
-} as const
-
-export type Dict = (typeof dict)['uk']
-
-export function getDict(lang: Lang): Dict {
-  return dict[lang] as Dict
+export type ProjectLink = {
+  labelUk: string
+  labelEn: string
+  href: string
 }
 
-export const PROJECT_META: Record<
-  string,
-  { demo: string; preview: string }
-> = {
-  yuzu: {
-    demo: 'https://yuzuha-simulator.vercel.app/',
-    preview: '/previews/roguelike.png',
+export type ProjectItem = {
+  id: string
+  cat: ProjectCategory
+  title: string
+  preview: string
+  techUk: string
+  techEn: string
+  descUk: string
+  descEn: string
+  links: ProjectLink[]
+}
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'fop-bot',
+    cat: 'bots',
+    title: 'FOP Finance & Tax Bot',
+    preview: '/previews/fop-bot.jpg',
+    techUk: 'Telegram-боти · Фінанси ФОП · Monobank / Privat / NovaPay / ПРРО',
+    techEn: 'Telegram Bot · FOP Finance & Tax · Monobank / Privat / NovaPay / OCR',
+    descUk:
+      'Фінансовий бот-бухгалтер для ФОП: парсить PDF/Excel виписки банків і чеки ПРРО, відділяє власні перекази, додає комісії еквайрингу, рахує ЄП 5%, ліміт 3 групи та формує Книгу доходів.',
+    descEn:
+      'Automated accounting & tax Telegram bot: parses PDF/XLSX bank statements and POS receipts, excludes own-account transfers, restores acquiring fees, tracks tax limits, and generates Excel ledgers.',
+    links: [
+      { labelUk: 'Інтерактивне демо ↗', labelEn: 'Interactive demo ↗', href: '/demos/buh/index.html' },
+    ],
   },
-  ascent: {
-    demo: 'https://ascent-beta-taupe.vercel.app/',
-    preview: '/previews/void.png',
+  {
+    id: 'konsol',
+    cat: 'app',
+    title: 'Konsol',
+    preview: '/previews/konsol.jpg',
+    techUk: 'Програми · Python · DirectInput · Windows',
+    techEn: 'Desktop App · Python · DirectInput · Windows',
+    descUk:
+      'Десктопна Windows-програма для будь-яких USB-геймпадів: емуляція Xbox 360, DualShock 4 або клавіатури й миші з живою перевіркою кнопок, перепризначенням та автозапуском у треї.',
+    descEn:
+      'Windows desktop utility for USB gamepads: emulates Xbox 360, DualShock 4, or keyboard & mouse with live button tester, custom remapping, and system tray autostart.',
+    links: [
+      { labelUk: 'GitHub ↗', labelEn: 'GitHub ↗', href: 'https://github.com/mishashish/konsol' },
+    ],
   },
-  roblox: {
-    demo: 'https://roblox-market-weld.vercel.app/',
-    preview: '/previews/shop.svg',
+  {
+    id: 'ton-bot',
+    cat: 'bots',
+    title: 'TON Billing & Private Club Bot',
+    preview: '/previews/ton-bot.jpg',
+    techUk: 'Telegram-боти · TON / USDT Білінг · Telegram Mini App',
+    techEn: 'Telegram Bot · TON / USDT Billing · Telegram Mini App',
+    descUk:
+      'Платіжний бот і Mini App для закритих каналів: генерує інвойси з Memo, перевіряє оплату в блокчейні TON у реальному часі, видає одноразові інвайти й контролює термін підписки.',
+    descEn:
+      'Subscription billing bot & Mini App for private communities: generates memo invoices, verifies on-chain TON transfers in real time, issues single-use invite links, and manages expiry.',
+    links: [
+      { labelUk: 'Інтерактивне демо ↗', labelEn: 'Interactive demo ↗', href: '/demos/bot/index.html' },
+      { labelUk: 'TON WebApp ↗', labelEn: 'TON WebApp ↗', href: '/demos/pay/index.html?to=UQBx7k9mF4vault&amount_ton=15&amount_nanoton=15000000000&text=INV-8492-PRO&tier=gold&usd=79' },
+    ],
   },
-  ash: {
-    demo: 'https://ash-virid-five.vercel.app/',
-    preview: '/previews/tribal.jpg',
+  {
+    id: 'blink',
+    cat: 'ext',
+    title: 'BLINK VPN',
+    preview: '/previews/blink.jpg',
+    techUk: 'Розширення · Вебінтерфейс захищеного VPN',
+    techEn: 'Extension · Web VPN Control Interface',
+    descUk:
+      'Керування захищеним VPN-тунелем, вибір серверів та миттєва перевірка IP і стану з’єднання прямо в браузері.',
+    descEn:
+      'Browser VPN control panel with instant server switching and real-time IP & connection protection status.',
+    links: [
+      { labelUk: 'Відкрити сайт ↗', labelEn: 'Visit site ↗', href: 'https://blinkvpn.sbs/' },
+    ],
   },
-  void: {
-    demo: 'https://ashy-gamma-42.vercel.app/',
-    preview: '/previews/void.png',
+  {
+    id: 'ops-bot',
+    cat: 'bots',
+    title: 'Team Shifts & Support CRM Bot',
+    preview: '/previews/ops-bot.jpg',
+    techUk: 'Telegram-боти · aiogram + SQLAlchemy · Зміни та SLA-підтримка',
+    techEn: 'Telegram Bot · aiogram + SQLAlchemy · Shift Roster & SLA CRM',
+    descUk:
+      'Операційний бот для команд: автоматичні переклички змін за часовими поясами, ескалація відсутності, черга SLA-тікетів підтримки та звіти для адмінів.',
+    descEn:
+      'Team operations & CRM bot: automated group shift attendance checks across timezones, absence alerts, SLA customer ticket routing, and shift digests.',
+    links: [
+      { labelUk: 'Інтерактивне демо ↗', labelEn: 'Interactive demo ↗', href: '/demos/support/index.html' },
+    ],
   },
-  nexus: {
-    demo: 'https://nexus-nine-wine-41.vercel.app/',
-    preview: '/previews/void.png',
+  {
+    id: 'yuzu',
+    cat: 'web',
+    title: 'Yuzuha 3D Terminal',
+    preview: '/previews/yuzu.jpg',
+    techUk: 'Веб · Three.js · 3D VRM · React',
+    techEn: 'Web · Three.js · 3D VRM · React',
+    descUk:
+      'Інтерактивна 3D-сцена в реальному часі з анімованим VRM-персонажем, телеметрією та панеллю керування.',
+    descEn:
+      'Real-time interactive 3D terminal featuring an animated VRM character, telemetry widgets, and camera controls.',
+    links: [
+      { labelUk: 'Відкрити ↗', labelEn: 'Live demo ↗', href: 'https://yuzuha-simulator.vercel.app/' },
+      { labelUk: 'GitHub ↗', labelEn: 'GitHub ↗', href: 'https://github.com/mishashish/yuzu-3d-terminal' },
+    ],
   },
-  ebay: {
-    demo: 'https://bayfinder-mocha.vercel.app/',
-    preview: '/previews/olx.svg',
+  {
+    id: 'robin',
+    cat: 'ext',
+    title: 'ROBIN Crypto Terminal',
+    preview: '/previews/robin.jpg',
+    techUk: 'Розширення · Chrome · Аудит смартконтрактів Solana / EVM',
+    techEn: 'Extension · Chrome · Solana / EVM Token Security Audit',
+    descUk:
+      'Криптотермінал у браузері: anti-rug перевірка токенів і ліквідності, трекер гаманця, бейджі контрактів у X/Twitter та демо-торгівля.',
+    descEn:
+      'Chrome crypto terminal with deep Solana/EVM anti-rug token audit, wallet tracker, in-feed X/Twitter badges, and paper trading.',
+    links: [],
   },
-  tribal: {
-    demo: '/demos/tribal/index.html',
-    preview: '/previews/tribal.jpg',
+  {
+    id: 'rilumi',
+    cat: 'ext',
+    title: 'RILUMI Workspace',
+    preview: '/previews/rilumi.jpg',
+    techUk: 'Розширення · Chrome Side Panel · Фінансові калькулятори та AI',
+    techEn: 'Extension · Chrome Side Panel · Risk Calculators & AI',
+    descUk:
+      'Бічна панель браузера з калькулятором ризику й розміру позиції (R:R), конвертером активів, музичним плеєром і режимом фокусування.',
+    descEn:
+      'Browser side-panel workspace featuring a position & risk calculator (R:R), crypto converter, streaming deck, and focus mode.',
+    links: [],
   },
-  cafe: {
-    demo: '/demos/cafe/index.html',
+  {
+    id: 'bay',
+    cat: 'web',
+    title: 'BayFinder eBay Analytics',
+    preview: '/previews/bay.jpg',
+    techUk: 'Веб · Парсинг eBay · SerpApi · Deal Score',
+    techEn: 'Web · eBay Parser · SerpApi · Deal Analytics',
+    descUk:
+      'Живий пошук та аналітика лотів eBay через SerpApi з автоматичним розрахунком вигідності угоди, доставки й рейтингу продавця.',
+    descEn:
+      'Live eBay listing parser powered by SerpApi with automated deal scoring across price median, shipping cost, and seller trust.',
+    links: [
+      { labelUk: 'Відкрити ↗', labelEn: 'Live demo ↗', href: '/demos/ebay/index.html' },
+    ],
+  },
+  {
+    id: 'ink',
+    cat: 'web',
+    title: 'INKWARD Studio',
+    preview: '/previews/ink.jpg',
+    techUk: 'Веб · Neo-Tribal студія · Онлайн-запис',
+    techEn: 'Web · Neo-Tribal Studio · Session Booking',
+    descUk:
+      'Атмосферний сайт тату-студії з галереєю робіт, інтерактивною картою зон тіла, журналом та онлайн-записом на сеанс.',
+    descEn:
+      'Cinematic neo-tribal tattoo studio website with portfolio gallery, body-zone selector, journal, and session booking.',
+    links: [
+      { labelUk: 'Відкрити ↗', labelEn: 'Live demo ↗', href: '/demos/tribal/index.html' },
+    ],
+  },
+  {
+    id: 'cafe',
+    cat: 'web',
+    title: 'KŌHI Coffee',
     preview: '/previews/cafe.jpg',
-  },
-}
-
-export type StackItem = { name: string }
-export type StackGroup = { id: 'core' | 'bots' | 'auto'; items: StackItem[] }
-
-export const STACK_GROUPS: StackGroup[] = [
-  {
-    id: 'core',
-    items: [{ name: 'Python' }, { name: 'TypeScript' }, { name: 'PostgreSQL' }],
-  },
-  {
-    id: 'bots',
-    items: [{ name: 'aiogram' }, { name: 'Telegram Bot API' }, { name: 'FastAPI' }],
+    techUk: 'Веб · E-Commerce · Замовлення до столика',
+    techEn: 'Web · E-Commerce · QR Table Ordering',
+    descUk:
+      'Вебзастосунок міської кав’ярні з інтерактивним bento-меню, кошиком та швидкою оплатою замовлення до столика.',
+    descEn:
+      'Specialty coffee shop web app with interactive bento menu, cart drawer, and instant QR table ordering.',
+    links: [
+      { labelUk: 'Відкрити ↗', labelEn: 'Live demo ↗', href: '/demos/cafe/index.html' },
+    ],
   },
   {
-    id: 'auto',
-    items: [
-      { name: 'Playwright' },
-      { name: 'Automation / ETL' },
-      { name: 'Parsing pipelines' },
+    id: 'market',
+    cat: 'web',
+    title: 'Roblox Market',
+    preview: '/previews/market.jpg',
+    techUk: 'Веб · Маркетплейс · Аналітика попиту',
+    techEn: 'Web · Item Marketplace · Demand Analytics',
+    descUk:
+      'Каталог ігрових предметів зі швидкою фільтрацією, відстеженням цін та аналізом ринкового попиту.',
+    descEn:
+      'Gaming item marketplace with instant search filters, price tracking, and real-time demand analytics.',
+    links: [
+      { labelUk: 'Відкрити ↗', labelEn: 'Live demo ↗', href: 'https://roblox-market-weld.vercel.app/' },
+    ],
+  },
+  {
+    id: 'void',
+    cat: 'web',
+    title: 'VOID.OS',
+    preview: '/previews/void.jpg',
+    techUk: 'Веб · React · Web3 · Інтерактивна карта ділянок',
+    techEn: 'Web · React · Web3 · Interactive Plot Ledger',
+    descUk:
+      'Інтерактивна координатна карта цифрових ділянок із бронюванням комірок та публічним журналом змін.',
+    descEn:
+      'Interactive coordinate grid of digital plots with live cell claiming and an on-chain style activity ledger.',
+    links: [
+      { labelUk: 'Відкрити ↗', labelEn: 'Live demo ↗', href: 'https://ashy-gamma-42.vercel.app/' },
+    ],
+  },
+  {
+    id: 'nexus',
+    cat: 'web',
+    title: 'NEXUS / CELLS',
+    preview: '/previews/nexus.jpg',
+    techUk: 'Веб · Next.js · 3D Honeycomb · Спільна пам’ять',
+    techEn: 'Web · Next.js · 3D Honeycomb · Shared Memory',
+    descUk:
+      'Вебплатформа цифрового персонажа зі спільною пам’яттю зі 128 комірок та інтерактивною 3D-структурою.',
+    descEn:
+      'Shared digital entity platform backed by a 128-cell collective memory matrix and interactive 3D honeycomb.',
+    links: [
+      { labelUk: 'Відкрити ↗', labelEn: 'Live demo ↗', href: 'https://nexus-nine-wine-41.vercel.app/' },
+      { labelUk: 'GitHub ↗', labelEn: 'GitHub ↗', href: 'https://github.com/mishashish/nexus' },
     ],
   },
 ]
 
-export const STACK: StackItem[] = STACK_GROUPS.flatMap((g) => g.items)
+export const STACK_ITEMS = [
+  'React',
+  'TypeScript',
+  'Next.js',
+  'Python',
+  'aiogram 3',
+  'Telegram Bot API',
+  'FastAPI',
+  'PostgreSQL',
+  'Playwright',
+  'TON / Web3',
+  'Chrome Extensions',
+]
+
+export const DICT = {
+  uk: {
+    docTitle: 'MYDANCHIK — Веброзробка, Telegram-боти та автоматизація',
+    menu: 'Меню',
+    navWorks: 'Проєкти',
+    navServices: 'Послуги',
+    navContact: 'Контакти',
+    navCta: 'Зв’язатися',
+    specialty: 'Веб, Фінанс-боти та автоматизація · Україна',
+    openStatus: 'Відкритий до проєктів',
+    writeTg: 'Написати в Telegram',
+    closeMenu: 'Згорнути ↑',
+    heroTitleBefore: 'Я Міша, ',
+    heroMark: 'MYDANCHIK',
+    heroTitleAfter: 'Веброзробка, боти та автоматизація під ключ.',
+    heroLead:
+      'Без роздутих команд і нескінченних погоджень. Створюю вебзастосунки, фінансових і платіжних Telegram-ботів, парсери та браузерні розширення — там, де важливий робочий результат.',
+    expYears: 'років досвіду',
+    expProjects: 'реалізованих проєктів',
+    heroWorks: 'Дивитися роботи',
+    showcaseBadge: 'Інтерактивні білди',
+    worksKicker: 'Портфоліо · Живі білди та боти',
+    worksTitle: 'Вибрані роботи',
+    catAll: 'Усі',
+    catBots: 'TG Боти & Фінанси',
+    catWeb: 'Веб',
+    catExt: 'Розширення',
+    catApp: 'Програми',
+    viewLens: 'Стрічка',
+    viewGrid: 'Сітка',
+    btnOverview: 'Огляд',
+    cursorView: 'Дивитися проєкт →',
+    servicesKicker: 'Послуги',
+    servicesTitle: 'Що я роблю',
+    services: [
+      {
+        title: 'Telegram-боти та Фінанси',
+        desc: 'Фінансовий облік ФОП (парсинг виписок банків і ПРРО), крипто-білінг у TON/USDT, Mini Apps, CRM-підтримка та боти контролю змін на aiogram.',
+      },
+      {
+        title: 'Вебзастосунки та Сайти',
+        desc: 'Швидкі лендінги, інтернет-магазини, інтерактивні 3D-сцени та аналітичні панелі керування на React, Next.js і TypeScript.',
+      },
+      {
+        title: 'Парсери, Розширення й Софт',
+        desc: 'Збір даних із маркетплейсів з антибаном, браузерні розширення Chrome (Popup, Side Panel) і настільні утиліти під Windows на Python.',
+      },
+    ],
+    faqTitle: 'Часті питання.',
+    faqs: [
+      {
+        q: 'Яких Telegram-ботів ви розробляєте?',
+        a: 'Від фінансових ботів для ФОП (авторозбір PDF/Excel виписок Monobank, PrivatBank, NovaPay, розрахунок податків і генерація таблиць) до платіжних ботів із TON/USDT, Mini Apps, CRM-підтримки та обліку змін команди.',
+      },
+      {
+        q: 'Як швидко стартує робота і які терміни?',
+        a: 'Фіксуємо ТЗ у день звернення. Невеликі боти, парсери й лендінги займають 2–5 днів, комплексні вебпродукти, Mini Apps та розширення — від 1–2 тижнів із проміжними демо.',
+      },
+      {
+        q: 'Що я отримаю після завершення проєкту?',
+        a: 'Задеплоєний на сервер робочий продукт, чистий вихідний код у Git-репозиторії, інструкцію з адміністрування та подальшу технічну підтримку.',
+      },
+      {
+        q: 'Як почати співпрацю?',
+        a: 'Напишіть у Telegram @mydanchik_o кілька речень про задачу або скиньте референс — швидко оціню бюджет, терміни та запропоную архітектуру.',
+      },
+    ],
+    pixelHint: 'Клікни або проведи курсором — інтерактивні пікселі',
+    contactKicker: 'Контакти',
+    contactTitle: 'Є задача чи ідея?',
+    contactDesc:
+      'Напишіть кілька рядків у Telegram — обговоримо деталі, оцінимо терміни й зберемо робочий інструмент під ваш бізнес.',
+    repoLink: 'Код портфоліо',
+    footerTag: 'Веброзробка · Telegram-боти · Автоматизація',
+    modalClose: 'Закрити ✕',
+  },
+  en: {
+    docTitle: 'MYDANCHIK — Web Development, Telegram Bots & Automation',
+    menu: 'Menu',
+    navWorks: 'Work',
+    navServices: 'Services',
+    navContact: 'Contact',
+    navCta: 'Get in touch',
+    specialty: 'Web, Finance Bots & Automation · Ukraine',
+    openStatus: 'Available for projects',
+    writeTg: 'Message on Telegram',
+    closeMenu: 'Collapse ↑',
+    heroTitleBefore: 'I’m Misha, aka ',
+    heroMark: 'MYDANCHIK',
+    heroTitleAfter: 'End-to-end web apps, bots & automation.',
+    heroLead:
+      'No bloated teams, no endless approvals. I build web apps, financial & payment Telegram bots, marketplace parsers, and Chrome extensions — focused on shipping products that work.',
+    expYears: 'years of experience',
+    expProjects: 'shipped projects',
+    heroWorks: 'View selected work',
+    showcaseBadge: 'Interactive builds',
+    worksKicker: 'Portfolio · Live Builds & Bots',
+    worksTitle: 'Selected work',
+    catAll: 'All',
+    catBots: 'TG Bots & Finance',
+    catWeb: 'Web',
+    catExt: 'Extensions',
+    catApp: 'Desktop Apps',
+    viewLens: 'Stream',
+    viewGrid: 'Grid',
+    btnOverview: 'Overview',
+    cursorView: 'View project →',
+    servicesKicker: 'Services',
+    servicesTitle: 'What I do',
+    services: [
+      {
+        title: 'Telegram Bots & Finance',
+        desc: 'Automated bank-statement & tax bots (PDF/XLSX/OCR → Excel ledger), TON/USDT crypto billing, Telegram Mini Apps, SLA support CRM, and team shift bots on aiogram.',
+      },
+      {
+        title: 'Web Apps & Websites',
+        desc: 'High-converting landing pages, storefronts, interactive 3D experiences, and data dashboards built with React, Next.js, and TypeScript.',
+      },
+      {
+        title: 'Parsers, Extensions & Tools',
+        desc: 'Resilient marketplace scrapers with anti-ban & API export, custom Chrome extensions (Popup, Side Panel), and Windows desktop apps in Python.',
+      },
+    ],
+    faqTitle: 'A few answers.',
+    faqs: [
+      {
+        q: 'What kind of Telegram bots do you build?',
+        a: 'Everything from financial & tax accounting bots (parsing bank PDFs/XLSX, OCR receipts, fee calculation, Excel export) to TON/USDT subscription billing, Telegram Mini Apps, support ticketing CRMs, and shift attendance trackers.',
+      },
+      {
+        q: 'How fast can we start and what’s the turnaround?',
+        a: 'We lock the scope on day one. Compact bots, parsers, and landing pages ship in 2–5 days; full web apps, Mini Apps, and extensions take 1–2+ weeks with live progress demos.',
+      },
+      {
+        q: 'What deliverables do we receive?',
+        a: 'A deployed production-ready build on your server/cloud, clean Git repository, concise admin documentation, and post-launch support.',
+      },
+      {
+        q: 'How do we start?',
+        a: 'Send a short brief or reference to @mydanchik_o on Telegram — I’ll reply with a clear timeline, estimate, and technical approach.',
+      },
+    ],
+    pixelHint: 'Click or drag across — interactive pixel pile',
+    contactKicker: 'Contact',
+    contactTitle: 'Have a project in mind?',
+    contactDesc:
+      'Send a few lines on Telegram — we’ll align on the scope, lock the timeline, and ship a working tool for your business.',
+    repoLink: 'Portfolio source',
+    footerTag: 'Web Development · Telegram Bots · Automation',
+    modalClose: 'Close ✕',
+  },
+} as const
+
+export function getDict(lang: Lang) {
+  return DICT[lang]
+}

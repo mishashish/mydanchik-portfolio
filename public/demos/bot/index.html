@@ -1,50 +1,308 @@
 <!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Access / Pay Bot Demo</title>
-    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet" />
-    <style>
-      body { margin: 0; background: #050505; color: #eee; font-family: VT323, monospace; }
-      .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px; }
-      h1 { font-family: 'Press Start 2P', monospace; font-size: 15px; line-height: 1.5; }
-      .card { border: 2px solid #fff; padding: 14px; margin: 12px 0; }
-      .row { display: flex; gap: 8px; flex-wrap: wrap; }
-      button, a.btn {
-        border: 2px solid #fff; background: #fff; color: #000; font-family: 'Press Start 2P', monospace;
-        font-size: 9px; padding: 10px 12px; cursor: pointer; text-decoration: none;
-      }
-      a.ghost, button.ghost { background: transparent; color: #fff; }
-      #log { white-space: pre-wrap; color: #9fe7b4; font-size: 20px; min-height: 120px; }
-      .muted { color: #aaa; font-size: 20px; }
-    </style>
-  </head>
-  <body>
-    <div class="wrap">
-      <a class="btn ghost" href="/">← BACK</a>
-      <h1>ACCESS / PAY BOT DEMO</h1>
-      <p class="muted">Симуляция команд бота + ссылка на webapp оплаты.</p>
-      <div class="card row">
-        <button type="button" data-c="/start">/start</button>
-        <button type="button" data-c="/access">/access</button>
-        <button type="button" data-c="/pay">/pay</button>
-        <a class="btn" href="/demos/pay/index.html">OPEN WEBAPP</a>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TON Pay &amp; Access Bot — Підписки, крипто-еквайринг і доступ у закриті канали</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08090c;
+      --panel: #12141b;
+      --panel2: #181b24;
+      --line: #252a38;
+      --fg: #f5f6fa;
+      --mute: #8d93a5;
+      --green: #ebff09;
+      --ton: #38bdf8;
+      --ok: #34d399;
+      --font: "Onest", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14.5px; line-height: 1.5; }
+    button, a { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-decoration: none; }
+    .shell { max-width: 1200px; margin: 0 auto; padding: 20px 20px 48px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .diamond { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 17px; }
+    .brand h1 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+    .brand small { display: block; color: var(--mute); font-size: 12.5px; }
+    .top-right { display: flex; align-items: center; gap: 10px; }
+    .lang { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
+    .lang button { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--mute); }
+    .lang button.on { background: var(--green); color: #0b0b0b; }
+    .back { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 13.5px; color: #ccc; }
+    .back:hover { border-color: var(--green); color: #fff; }
+
+    .grid { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 22px; margin-top: 22px; align-items: start; }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+
+    .chat-box { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; height: 590px; }
+    .chat-head { padding: 14px 18px; background: var(--panel2); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .chat-head b { font-size: 14.5px; display: block; }
+    .chat-head span { font-size: 12px; color: var(--ton); }
+    .feed { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 88%; padding: 10px 14px; border-radius: 15px; font-size: 13.5px; line-height: 1.45; }
+    .msg.bot { align-self: flex-start; background: var(--panel2); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+    .msg.user { align-self: flex-end; background: var(--ton); color: #06101c; font-weight: 600; border-bottom-right-radius: 4px; }
+    .kb { padding: 12px; background: var(--panel2); border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kb button { padding: 10px; border-radius: 11px; background: #212634; border: 1px solid #30374a; font-size: 12.5px; font-weight: 500; transition: all .18s; }
+    .kb button:hover { border-color: var(--ton); color: #fff; }
+    .kb button.pay-cta { grid-column: 1 / -1; background: var(--green); color: #0b0b0b; border-color: var(--green); font-weight: 600; }
+
+    .right { display: grid; gap: 18px; }
+    .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 680px) { .tiers { grid-template-columns: 1fr; } }
+    .tier { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px; cursor: pointer; transition: all .2s; position: relative; }
+    .tier:hover { border-color: #46506b; transform: translateY(-2px); }
+    .tier.active { border-color: var(--green); background: linear-gradient(160deg, #171a14, #12141b); }
+    .tier .tag { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--mute); font-family: ui-monospace, monospace; }
+    .tier h3 { font-size: 20px; margin: 6px 0 4px; }
+    .tier .price { font-size: 26px; font-weight: 700; color: var(--ton); letter-spacing: -.03em; }
+    .tier .price small { font-size: 13px; color: var(--mute); font-weight: 400; }
+    .tier ul { list-style: none; margin-top: 12px; display: grid; gap: 5px; font-size: 12.5px; color: #b8bed0; }
+
+    .invoice-card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 20px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; align-items: center; }
+    @media (max-width: 680px) { .invoice-card { grid-template-columns: 1fr; } }
+    .inv-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1d2230; font-size: 13.5px; }
+    .inv-row span { color: var(--mute); }
+    .inv-row code { font-family: ui-monospace, monospace; color: var(--green); font-size: 12.5px; }
+    .inv-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .btn-ton { padding: 11px 18px; border-radius: 12px; background: var(--ton); color: #05111d; font-weight: 700; font-size: 13.5px; }
+    .btn-webapp { padding: 11px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); font-size: 13.5px; font-weight: 500; }
+    .btn-webapp:hover { border-color: var(--green); }
+
+    .status-box { background: var(--panel2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; text-align: center; }
+    .status-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: #1e293b; color: #93c5fd; margin-bottom: 10px; }
+    .status-pill.paid { background: #064e3b; color: #6ee7b7; }
+    .subscribers { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 16px 20px; }
+    .subscribers h2 { font-size: 14.5px; margin-bottom: 10px; }
+    .sub-list { display: grid; gap: 8px; font-size: 13px; }
+    .sub-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 11px; background: var(--panel2); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="diamond">💎</span>
+        <div>
+          <h1 data-i="title">TON Billing &amp; Private Club Bot</h1>
+          <small data-i="sub">Telegram Mini App · Автоперевірка транзакцій TON / USDT, одноразові інвайт-посилання та контроль підписок</small>
+        </div>
       </div>
-      <div class="card" id="log">bot online…</div>
+      <div class="top-right">
+        <div class="lang">
+          <button type="button" data-lang="uk" class="on">UK</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a class="back" href="/" data-i="back">← Портфоліо</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="chat-box">
+        <div class="chat-head">
+          <div>
+            <b>@ton_club_pay_bot</b>
+            <span>● Toncenter Webhook Active</span>
+          </div>
+          <span style="font-size:11.5px;color:var(--mute);font-family:monospace">Mini App v2</span>
+        </div>
+        <div class="feed" id="feed"></div>
+        <div class="kb">
+          <button type="button" data-cmd="tiers">💎 Тарифи / Plans</button>
+          <button type="button" data-cmd="check">🔍 Статус доступу</button>
+          <button type="button" data-cmd="invite">🔑 Отримати інвайт</button>
+          <button type="button" data-cmd="stats">📈 Дохід клубу</button>
+          <button type="button" class="pay-cta" data-cmd="simulate" data-i="simPay">⚡ Симулювати оплату в блокчейні TON</button>
+        </div>
+      </section>
+
+      <section class="right">
+        <div class="tiers">
+          <article class="tier" data-tier="starter" data-ton="8" data-usd="42">
+            <span class="tag">30 DAYS</span>
+            <h3>Starter</h3>
+            <div class="price">8 TON <small>~$42</small></div>
+            <ul>
+              <li>✓ Доступ у закритий канал</li>
+              <li>✓ Сповіщення про сигнали</li>
+              <li>✓ Автопродовження</li>
+            </ul>
+          </article>
+          <article class="tier active" data-tier="pro" data-ton="15" data-usd="79">
+            <span class="tag">POPULAR · 90 DAYS</span>
+            <h3>PRO Access</h3>
+            <div class="price">15 TON <small>~$79</small></div>
+            <ul>
+              <li>✓ Канал + приватний чат</li>
+              <li>✓ Аналітичний парсер-бот</li>
+              <li>✓ Пріоритетна підтримка</li>
+            </ul>
+          </article>
+          <article class="tier" data-tier="lifetime" data-ton="45" data-usd="238">
+            <span class="tag">VIP · LIFETIME</span>
+            <h3>Whale VIP</h3>
+            <div class="price">45 TON <small>~$238</small></div>
+            <ul>
+              <li>✓ Повний безлімітний доступ</li>
+              <li>✓ Персональні вебхуки</li>
+              <li>✓ Закриті API-ключі</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="invoice-card">
+          <div>
+            <h2 style="font-size:16px;margin-bottom:10px" data-i="invTitle">Інвойс Telegram Mini App</h2>
+            <div class="inv-row"><span data-i="lblPlan">Обраний тариф</span><b id="inv-plan">PRO Access (90d)</b></div>
+            <div class="inv-row"><span data-i="lblAmt">Сума до сплати</span><b id="inv-amt" style="color:var(--ton)">15.00 TON (~$79)</b></div>
+            <div class="inv-row"><span>TON Wallet</span><code>UQBx7k...9mF4_vault</code></div>
+            <div class="inv-row"><span>Memo / Comment</span><code id="inv-memo">INV-8492-PRO</code></div>
+            <div class="inv-actions">
+              <button type="button" class="btn-ton" id="btn-sim-2" data-i="payNow">💎 Підтвердити оплату</button>
+              <a class="btn-webapp" id="webapp-link" href="/demos/pay/index.html?to=UQBx7k9mF4vault&amount_ton=15&amount_nanoton=15000000000&text=INV-8492-PRO&tier=gold&usd=79" data-i="openMini">Відкрити вікно TON WebApp ↗</a>
+            </div>
+          </div>
+          <div class="status-box">
+            <div class="status-pill" id="st-pill">⏳ WAITING TX</div>
+            <div style="font-size:13px;color:var(--mute)" id="st-desc">Очікується вхідний переказ із коментарем <b style="color:#fff" id="st-memo">INV-8492-PRO</b></div>
+          </div>
+        </div>
+
+        <div class="subscribers">
+          <h2 data-i="subTitle">Останні автоматичні видачі доступу (Live Ledger)</h2>
+          <div class="sub-list" id="sub-list">
+            <div class="sub-item"><span><b>@alex_quant</b> · PRO Access</span><span style="color:var(--ok)">+15 TON · Invite claimed ✓</span></div>
+            <div class="sub-item"><span><b>@kate_web3</b> · Starter</span><span style="color:var(--ok)">+8 TON · Invite claimed ✓</span></div>
+            <div class="sub-item"><span><b>@nik_dev</b> · Whale VIP</span><span style="color:var(--ok)">+45 TON · Invite claimed ✓</span></div>
+          </div>
+        </div>
+      </section>
     </div>
-    <script>
-      const log = document.getElementById('log')
-      const replies = {
-        '/start': 'Привет! Я Access/Pay bot.\nКоманды: /access /pay',
-        '/access': 'Проверка доступа…\nuser: demo_user\nstatus: ALLOWED ✅',
-        '/pay': 'Тариф: PRO\nсумма: 15 TON\nwebapp: /demos/pay/index.html',
+  </div>
+
+  <script>
+    let lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "uk";
+    let paid = false;
+    let plan = { id: "pro", name: "PRO Access", ton: 15, usd: 79, memo: "INV-8492-PRO" };
+    const feed = document.getElementById("feed");
+
+    const TXT = {
+      uk: {
+        title: "TON Billing & Private Club Bot",
+        sub: "Telegram Mini App · Автоперевірка транзакцій TON / USDT, одноразові інвайт-посилання та контроль підписок",
+        back: "← Портфоліо",
+        simPay: "⚡ Симулювати оплату в блокчейні TON",
+        invTitle: "Інвойс Telegram Mini App",
+        lblPlan: "Обраний тариф",
+        lblAmt: "Сума до сплати",
+        payNow: "💎 Підтвердити оплату",
+        openMini: "Відкрити TON WebApp ↗",
+        subTitle: "Останні автоматичні видачі доступу (Live Ledger)",
+        start: "👋 Привіт! Я платіжний бот закритого ком’юніті.\nОберіть тариф справа або натисніть кнопку нижче — я згенерую унікальний коментар (Memo), перевірю транзакцію в мережі TON за 3 секунди й видам одноразовий лінк-доступ."
+      },
+      en: {
+        title: "TON Billing & Private Club Bot",
+        sub: "Telegram Mini App · Automated TON/USDT on-chain verification, 1-time invite links & subscription expiry cron",
+        back: "← Portfolio",
+        simPay: "⚡ Simulate On-Chain TON Payment",
+        invTitle: "Telegram Mini App Invoice",
+        lblPlan: "Selected Tier",
+        lblAmt: "Amount Due",
+        payNow: "💎 Confirm Payment",
+        openMini: "Open TON WebApp ↗",
+        subTitle: "Recent Automated Access Grants (Live Ledger)",
+        start: "👋 Welcome! I automate paid Telegram communities.\nPick a subscription tier — I generate a unique memo invoice, verify the TON blockchain transfer in real time, and issue a single-use invite link."
       }
-      document.querySelectorAll('button[data-c]').forEach((b) => {
-        b.onclick = () => {
-          log.textContent = '> ' + b.dataset.c + '\n\n' + replies[b.dataset.c]
-        }
-      })
-    </script>
-  </body>
+    };
+
+    function say(html, who = "bot") {
+      const d = document.createElement("div");
+      d.className = "msg " + who;
+      d.innerHTML = html.replace(/\n/g, "<br>");
+      feed.appendChild(d);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function selectTier(el) {
+      document.querySelectorAll(".tier").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      paid = false;
+      const id = el.dataset.tier.toUpperCase();
+      plan = {
+        id,
+        name: el.querySelector("h3").textContent,
+        ton: Number(el.dataset.ton),
+        usd: Number(el.dataset.usd),
+        memo: `INV-${Math.floor(1000 + Math.random() * 9000)}-${id}`
+      };
+      document.getElementById("inv-plan").textContent = plan.name;
+      document.getElementById("inv-amt").textContent = `${plan.ton}.00 TON (~$${plan.usd})`;
+      document.getElementById("inv-memo").textContent = plan.memo;
+      document.getElementById("st-memo").textContent = plan.memo;
+      const pill = document.getElementById("st-pill");
+      pill.className = "status-pill";
+      pill.textContent = "⏳ WAITING TX";
+      document.getElementById("webapp-link").href = `/demos/pay/index.html?to=UQBx7k9mF4vault&amount_ton=${plan.ton}&amount_nanoton=${plan.ton}000000000&text=${plan.memo}&tier=gold&usd=${plan.usd}`;
+    }
+
+    document.querySelectorAll(".tier").forEach(el => el.onclick = () => {
+      selectTier(el);
+      say(lang === "en"
+        ? `🧾 Created invoice <b>${plan.memo}</b> for <b>${plan.name}</b> (${plan.ton} TON).`
+        : `🧾 Створено інвойс <b>${plan.memo}</b> на тариф <b>${plan.name}</b> (${plan.ton} TON).`);
+    });
+
+    function confirmPayment() {
+      if (paid) return;
+      paid = true;
+      say(`💎 Tonkeeper transfer: ${plan.ton} TON (${plan.memo})`, "user");
+      const pill = document.getElementById("st-pill");
+      pill.className = "status-pill paid";
+      pill.textContent = "✅ CONFIRMED ON-CHAIN";
+      document.getElementById("st-desc").innerHTML = lang === "en"
+        ? `Tx verified in block #43,912,084 · Single-use invite unlocked!`
+        : `Транзакцію підтверджено в блоці #43,912,084 · Одноразовий інвайт активовано!`;
+
+      const row = document.createElement("div");
+      row.className = "sub-item";
+      row.innerHTML = `<span><b>@you_demo</b> · ${plan.name}</span><span style="color:var(--ok)">+${plan.ton} TON · Access granted ✓</span>`;
+      document.getElementById("sub-list").prepend(row);
+
+      say(lang === "en"
+        ? `✅ <b>Payment received: +${plan.ton} TON</b>\nTier: <b>${plan.name}</b>\nYour 1-user invite link: <code>https://t.me/+9xKpL2_vip_access</code>`
+        : `✅ <b>Оплату зараховано: +${plan.ton} TON</b>\nТариф: <b>${plan.name}</b>\nВаше одноразове посилання в канал: <code>https://t.me/+9xKpL2_vip_access</code>`);
+    }
+
+    document.getElementById("btn-sim-2").onclick = confirmPayment;
+    document.querySelectorAll(".kb button").forEach(b => b.onclick = () => {
+      const c = b.dataset.cmd;
+      if (c === "simulate") return confirmPayment();
+      if (c === "tiers") say(lang === "en" ? "💎 Available plans: Starter (8 TON), PRO (15 TON), Whale VIP (45 TON)." : "💎 Доступні тарифи: Starter (8 TON), PRO (15 TON), Whale VIP (45 TON).");
+      if (c === "check") say(paid
+        ? (lang === "en" ? `🟢 Active subscription: <b>${plan.name}</b> (auto-kick cron paused).` : `🟢 Підписка активна: <b>${plan.name}</b>. Доступ відкрито ✅`)
+        : (lang === "en" ? "🟡 Status: No active subscription yet. Confirm TON invoice to unlock." : "🟡 Статус: очікується оплата інвойсу " + plan.memo));
+      if (c === "invite") say(paid
+        ? "🔑 <code>https://t.me/+9xKpL2_vip_access</code> (limit: 1 member)"
+        : (lang === "en" ? "🔒 Pay the invoice first to generate a 1-time invite link." : "🔒 Спочатку підтвердіть оплату, щоб бот створив одноразовий інвайт."));
+      if (c === "stats") say(lang === "en"
+        ? "📈 <b>Bot Billing Stats (30d)</b>\n• Active subscribers: <b>148</b>\n• Volume: <b>2,190 TON (~$11,540)</b>\n• Expired auto-removed: <b>19</b>"
+        : "📈 <b>Статистика білінгу за 30 днів</b>\n• Активних підписників: <b>148</b>\n• Оборот: <b>2 190 TON (~$11 540)</b>\n• Автоматично видалено після закінчення терміну: <b>19</b>");
+    });
+
+    function applyLang(l) {
+      lang = l;
+      document.documentElement.lang = l;
+      document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === l));
+      document.querySelectorAll("[data-i]").forEach(el => { if (TXT[l][el.dataset.i]) el.textContent = TXT[l][el.dataset.i]; });
+    }
+    document.querySelectorAll(".lang button").forEach(b => b.onclick = () => applyLang(b.dataset.lang));
+    applyLang(lang);
+    say(TXT[lang].start, "bot");
+  </script>
+</body>
 </html>

@@ -1,40 +1,68 @@
 ﻿:root {
-  --pixel: 'Press Start 2P', monospace;
-  --pixel-body: 'VT323', monospace;
+  --bg: #090909;
+  --panel: #151517;
+  --line: #242428;
+  --fg: #f5f5f0;
+  --mute: #85857f;
+  --green: #EBFF09;
+  --font: "Onest", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --media-radius: 30px;
   color-scheme: dark;
-  font-family: var(--pixel-body);
 }
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-  scroll-behavior: smooth;
+  background: var(--bg);
+  scrollbar-width: none;
+  overflow-x: clip;
 }
 
-html,
-body,
-#root {
-  min-height: 100%;
+html::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 body {
-  margin: 0;
-  background: #050505;
-  color: #ececec;
-  -webkit-font-smoothing: none;
-}
-
-#root {
-  display: block;
-}
-
-a {
-  color: inherit;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
-  background: #fff;
-  color: #000;
+  background: var(--green);
+  color: #0d0d0d;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+button,
+a {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
 }
