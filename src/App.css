@@ -1,8 +1,8 @@
 /* ==========================================================================
-   ZERO-GRADIENT KINETIC POSTER & Y2K CHROMATIC TYPOGRAPHY SYSTEM
+   ZERO-GRADIENT KINETIC POSTER & Y2K CHROMATIC TYPOGRAPHY SYSTEM (CRISP READABLE EDITION)
+   - High-legibility Unbounded + Inter typography (native Ukrainian & English glyphs)
+   - Zero resting blur/chromatic smear on readable copy; interactive RGB split & ink bleed
    - Solid pure blacks (#050505), solid electric cobalt (#0044FF), solid acid (#00E639)
-   - SVG Liquid Ink Bleed (#dirt-bleed), Hard RGB Chromatic Split, Velocity Skew
-   - 3D WebGL Specular Chrome Star, Pixel Halftone Globe, Hard Offset Shadows
    ========================================================================== */
 
 .svg-filters {
@@ -25,14 +25,14 @@
   pointer-events: none;
 }
 
-/* Crisp 1px Dot Matrix Technical Grid (SVG pattern, zero CSS gradients) */
+/* Subtle 1px Dot Matrix Technical Grid (SVG pattern, zero CSS gradients) */
 .dot-matrix-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background-color: var(--bg);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect x='13' y='13' width='1.5' height='1.5' fill='%2323232a'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect x='15' y='15' width='1.5' height='1.5' fill='%231d1d24'/%3E%3C/svg%3E");
 }
 
 .pixel-trail-canvas {
@@ -66,11 +66,10 @@
   color: #050505;
   border: 2px solid #050505;
   box-shadow: 4px 4px 0 #ffffff;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
   transform: translateY(4px) scale(0.88);
   transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -105,7 +104,7 @@
 }
 
 .header-bar {
-  height: 64px;
+  height: 66px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -117,8 +116,9 @@
   align-items: center;
   gap: 10px;
   font-family: var(--poster);
-  font-size: 23px;
-  letter-spacing: 0.04em;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
 }
 
@@ -136,7 +136,6 @@
   }
 }
 
-/* Hard RGB Chromatic Split Text (like Pinterest '2' / 'DAY OFF' / 'doof') */
 .rgb-text {
   position: relative;
   display: inline-block;
@@ -144,24 +143,22 @@
 
 .logo:hover .rgb-text {
   text-shadow:
-    -2.5px 0 0 var(--red-split),
-    2.5px 0 0 var(--cyan-split);
+    -2px 0 0 var(--red-split),
+    2px 0 0 var(--cyan-split);
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 24px;
-  font-family: var(--mono);
-  font-size: 12.5px;
+  gap: 22px;
+  font-family: var(--sans);
+  font-size: 14px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--fg-secondary);
 }
 
 .nav a {
-  padding: 5px 8px;
+  padding: 6px 10px;
   transition: background 0.14s ease, color 0.14s ease;
 }
 
@@ -183,9 +180,9 @@
 }
 
 .lang-switch button {
-  padding: 6px 12px;
+  padding: 6px 13px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--fg-secondary);
   transition: background 0.15s ease, color 0.15s ease;
@@ -206,10 +203,9 @@
   color: #ffffff;
   border: 2px solid #ffffff;
   box-shadow: 3px 3px 0 #ffffff;
-  font-family: var(--mono);
-  font-size: 12.5px;
+  font-family: var(--sans);
+  font-size: 13.5px;
   font-weight: 700;
-  text-transform: uppercase;
   transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, color 0.14s ease;
 }
 
@@ -222,7 +218,7 @@
 }
 
 /* ==========================================================================
-   2. KINETIC POSTER HERO + LIQUID INK STAMP ("dirt" FX) + CHROME STAR + GLOBE
+   2. KINETIC POSTER HERO — CRISP READABILITY + INTERACTIVE CHROMATIC / DIRT FX
    ========================================================================== */
 .hero {
   display: grid;
@@ -237,21 +233,20 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
+  padding: 6px 13px;
   background: var(--fg);
   color: #050505;
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .hero-badge i {
@@ -262,72 +257,67 @@
 }
 
 .hero-avail-tag {
-  padding: 6px 12px;
+  padding: 6px 13px;
   border: 1.5px solid var(--acid);
   color: var(--acid);
   background: #050505;
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--sans);
+  font-size: 12.5px;
   font-weight: 700;
-  text-transform: uppercase;
 }
 
 .poster-headline {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 8px;
   font-family: var(--poster);
-  font-size: clamp(44px, 5.4vw, 78px);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.015em;
-  line-height: 0.96;
+  font-size: clamp(30px, 3.85vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
   transform: skewX(var(--vel-skew, 0deg));
   transition: transform 0.12s ease-out;
 }
 
 .poster-line {
   display: block;
-  color: var(--fg);
+  color: #ffffff;
 }
 
+/* Crisp at rest so eyes never strain; sharp RGB chromatic split on hover */
 .rgb-split-hover {
   position: relative;
-  text-shadow:
-    -3px 0 0 var(--red-split),
-    3px 0 0 var(--cyan-split);
   transition: text-shadow 0.18s ease, transform 0.18s ease;
 }
 
 .rgb-split-hover:hover {
   text-shadow:
-    -6px -1px 0 var(--red-split),
-    6px 1px 0 var(--cyan-split);
-  transform: skewX(-4deg);
+    -3px -1px 0 var(--red-split),
+    3px 1px 0 var(--cyan-split);
+  transform: translateX(2px);
 }
 
-/* Solid Cobalt Poster Block + Organic Ink Bleed Typography (like "dirt" reference) */
+/* Solid Cobalt Poster Block + Organic Ink Bleed Typography on Hover */
 .poster-stamp-wrap {
   display: inline-block;
-  margin-top: 8px;
-  padding: 10px 20px 12px;
+  margin-top: 6px;
+  padding: 10px 20px 13px;
   background: var(--cobalt);
   border: 2px solid #ffffff;
   box-shadow: 7px 7px 0 var(--acid);
-  transform: rotate(-1deg);
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
 }
 
 .poster-stamp-wrap:hover {
-  transform: rotate(0deg) translate(-2px, -2px);
+  transform: translate(-3px, -3px);
   box-shadow: 10px 10px 0 #ffffff;
 }
 
 .dirt-ink-stamp {
   display: inline-block;
   color: #ffffff;
-  line-height: 0.98;
+  line-height: 1.08;
   transition: filter 0.15s ease;
 }
 
@@ -337,12 +327,14 @@
 
 .hero-sub {
   margin-top: 24px;
-  font-size: clamp(15px, 1.12vw, 17.5px);
-  line-height: 1.62;
+  font-family: var(--sans);
+  font-size: clamp(16px, 1.18vw, 18.5px);
+  font-weight: 500;
+  line-height: 1.68;
   color: var(--fg-secondary);
-  max-width: 54ch;
-  border-left: 3px solid var(--cobalt);
-  padding-left: 16px;
+  max-width: 56ch;
+  border-left: 4px solid var(--acid);
+  padding: 4px 0 4px 18px;
 }
 
 .hero-buttons {
@@ -352,21 +344,20 @@
   margin-top: 28px;
 }
 
-/* Solid Acid Green Brutalist CTA (LEAVE / EVERY poster contrast, zero gradients) */
+/* Solid Acid Green Brutalist CTA — crisp dark bold text */
 .btn-brutal-acid {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   padding: 14px 24px;
   background: var(--acid);
   color: #050505;
   border: 2px solid #ffffff;
   box-shadow: 6px 6px 0 #ffffff;
-  font-family: var(--mono);
-  font-size: 13.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
@@ -390,10 +381,9 @@
   color: var(--fg);
   border: 2px solid var(--fg);
   box-shadow: 6px 6px 0 var(--cobalt);
-  font-family: var(--mono);
-  font-size: 13.5px;
+  font-family: var(--sans);
+  font-size: 14.5px;
   font-weight: 700;
-  text-transform: uppercase;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
@@ -404,7 +394,7 @@
   box-shadow: 9px 9px 0 #ffffff;
 }
 
-/* Chromatic Split Numbers ("59" / "2" poster vibe) */
+/* Clean High-Contrast Metrics with Controlled Chromatic Accent */
 .hero-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -413,24 +403,31 @@
 }
 
 .hero-metric {
-  padding: 14px 16px;
+  padding: 15px 18px;
   background: var(--panel);
   border: 1.5px solid var(--line-strong);
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .hero-metric:hover {
   border-color: #ffffff;
-  transform: translateY(-2px);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--cobalt);
 }
 
 .rgb-num {
   display: inline-block;
   font-family: var(--poster);
-  font-size: 38px;
-  line-height: 1;
-  letter-spacing: 0.02em;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   color: #ffffff;
+  text-shadow: 3px 3px 0 var(--cobalt);
+  transition: text-shadow 0.18s ease;
+}
+
+.hero-metric:hover .rgb-num {
   text-shadow:
     -2.5px 0 0 var(--red-split),
     2.5px 0 0 var(--cyan-split);
@@ -439,10 +436,10 @@
 .hero-metric span {
   display: block;
   margin-top: 6px;
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
   color: var(--fg-secondary);
-  text-transform: uppercase;
 }
 
 .hero-socials {
@@ -453,13 +450,13 @@
 }
 
 .hero-socials a {
-  padding: 6px 11px;
+  padding: 7px 12px;
   font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--fg-secondary);
   background: var(--panel);
-  border: 1.5px solid var(--line);
+  border: 1.5px solid var(--line-strong);
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 
@@ -514,9 +511,9 @@
   background: #ffffff;
   color: #050505;
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
   border-bottom: 2px solid #050505;
 }
 
@@ -565,7 +562,6 @@
   margin-top: 8px;
 }
 
-/* Solid Cobalt Card with Rotating Halftone Pixel Globe (directly inspired by Pinterest pin) */
 .cobalt-globe-widget {
   display: flex;
   align-items: center;
@@ -587,16 +583,17 @@
 .globe-meta b {
   display: block;
   font-family: var(--poster);
-  font-size: 18px;
-  letter-spacing: 0.04em;
-  line-height: 1;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
 }
 
 .globe-meta span {
   display: block;
   margin-top: 4px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
 }
 
@@ -631,35 +628,34 @@
 }
 
 .stage-controls span {
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13.5px;
   font-weight: 700;
   text-align: center;
-  text-transform: uppercase;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 /* ==========================================================================
-   3. DUAL SOLID POSTER MARQUEE RIBBONS (NO MASK GRADIENTS, PURE FLAT BLOCKS)
+   3. DUAL SOLID POSTER MARQUEE RIBBONS (CRISP READABLE CAPS)
    ========================================================================== */
 .kinetic-ribbons {
   position: relative;
   z-index: 3;
-  margin: 12px 0 8px;
+  margin: 14px 0 10px;
 }
 
 .marquee {
   overflow: hidden;
-  padding: 12px 0;
+  padding: 13px 0;
   border-block: 2px solid #050505;
 }
 
 .marquee-acid {
   background: var(--acid);
   color: #050505;
-  transform: rotate(-0.8deg) scale(1.01);
+  transform: rotate(-0.6deg) scale(1.01);
 }
 
 .marquee-cobalt {
@@ -667,19 +663,19 @@
   color: #ffffff;
   border-top: 2px solid #ffffff;
   border-bottom: 2px solid #ffffff;
-  transform: rotate(0.6deg) scale(1.01);
-  margin-top: -4px;
+  transform: rotate(0.5deg) scale(1.01);
+  margin-top: -3px;
 }
 
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marqueeRoll 28s linear infinite;
+  animation: marqueeRoll 32s linear infinite;
 }
 
 .marquee-track.reverse {
   animation-direction: reverse;
-  animation-duration: 32s;
+  animation-duration: 36s;
 }
 
 .kinetic-ribbons:hover .marquee-track {
@@ -700,21 +696,22 @@
 .marquee-group span {
   display: inline-flex;
   align-items: center;
-  gap: 22px;
-  padding-right: 22px;
+  gap: 24px;
+  padding-right: 24px;
   font-family: var(--poster);
-  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 800;
+  font-size: clamp(16px, 1.5vw, 21px);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
 }
 
 .marquee-group span::after {
   content: '✷';
-  font-size: 18px;
+  font-size: 16px;
 }
 
 /* ==========================================================================
-   4. PROJECTS SECTION — BRUTALIST HARD-OFFSET CARDS + RGB SPLIT TITLES
+   4. PROJECTS SECTION — HIGH-LEGIBILITY CARDS + HARD POSTER ACCENTS
    ========================================================================== */
 .section {
   padding: clamp(64px, 8vw, 108px) 0;
@@ -723,15 +720,15 @@
 
 .sec-kicker {
   display: inline-block;
-  padding: 4px 10px;
+  padding: 5px 12px;
   background: var(--cobalt);
   color: #ffffff;
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .section-top {
@@ -741,49 +738,49 @@
   gap: 24px;
   flex-wrap: wrap;
   margin-bottom: 28px;
-  padding-bottom: 20px;
+  padding-bottom: 22px;
   border-bottom: 2px solid var(--line-strong);
 }
 
 .poster-section-title {
   position: relative;
   font-family: var(--poster);
-  font-size: clamp(42px, 5vw, 72px);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.015em;
-  line-height: 0.98;
+  font-size: clamp(30px, 3.8vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  color: #ffffff;
   transform: skewX(var(--vel-skew, 0deg));
   transition: transform 0.14s ease-out, text-shadow 0.18s ease;
 }
 
 .poster-section-title:hover {
   text-shadow:
-    -4px 0 0 var(--red-split),
-    4px 0 0 var(--cyan-split);
-}
-
-.index-stamp {
-  font-family: var(--poster);
-  font-size: clamp(52px, 6vw, 86px);
-  line-height: 0.9;
-  color: #ffffff;
-  padding: 8px 16px;
-  background: #0b0b0d;
-  border: 2px solid var(--line-strong);
-  text-shadow:
     -3px 0 0 var(--red-split),
     3px 0 0 var(--cyan-split);
 }
 
+.index-stamp {
+  font-family: var(--poster);
+  font-weight: 800;
+  font-size: clamp(36px, 4.4vw, 60px);
+  line-height: 1;
+  color: #ffffff;
+  padding: 10px 18px;
+  background: var(--panel);
+  border: 2px solid #ffffff;
+  box-shadow: 5px 5px 0 var(--cobalt);
+}
+
 .section-note {
   color: var(--fg-secondary);
-  font-size: 15px;
-  max-width: 60ch;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 62ch;
   margin-top: 10px;
 }
 
-/* Hard-Edged Brutalist Filter Tabs */
+/* Filter Tabs — Clean Readable Labels */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -795,11 +792,10 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 16px;
-  font-family: var(--mono);
-  font-size: 12.5px;
+  padding: 10px 18px;
+  font-family: var(--sans);
+  font-size: 14px;
   font-weight: 700;
-  text-transform: uppercase;
   color: var(--fg);
   background: var(--panel);
   border: 2px solid var(--line-strong);
@@ -814,10 +810,11 @@
 
 .filter-tab small {
   font-family: var(--mono);
-  font-size: 11px;
-  padding: 2px 7px;
-  background: #1c1c22;
-  color: var(--fg);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  background: #1f1f27;
+  color: #ffffff;
 }
 
 .filter-tab[aria-pressed='true'] {
@@ -838,14 +835,14 @@
   gap: 32px 28px;
 }
 
-/* Brutalist Hard-Shadow Poster Card (ZERO soft glow, ZERO radial gradients) */
+/* Brutalist Hard-Shadow Poster Card */
 .project-card {
   position: relative;
   display: flex;
   flex-direction: column;
   background: var(--panel);
   border: 2px solid var(--line-strong);
-  box-shadow: 6px 6px 0 #16161c;
+  box-shadow: 6px 6px 0 #17171f;
   transition:
     transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.18s ease,
@@ -863,13 +860,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 8px 14px;
-  background: #121217;
+  padding: 9px 16px;
+  background: #15151c;
   border-bottom: 2px solid var(--line-strong);
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--sans);
+  font-size: 13px;
   font-weight: 700;
-  text-transform: uppercase;
+  color: var(--fg-secondary);
   transition: background 0.18s ease, color 0.18s ease;
 }
 
@@ -880,7 +877,9 @@
 }
 
 .card-idx {
-  padding: 1px 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 2px 7px;
   background: #050505;
   color: #ffffff;
 }
@@ -890,6 +889,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.card-yr {
+  font-family: var(--mono);
+  font-size: 12px;
 }
 
 .project-thumb {
@@ -908,21 +912,19 @@
   height: 100%;
   object-fit: cover;
   object-position: top;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-card:hover .project-thumb img {
-  transform: scale(1.035);
-  filter: contrast(1.06);
+  transform: scale(1.03);
 }
 
-/* Crisp CRT / Halftone Scanline Texture on Hover (pure SVG lines, no gradients) */
 .scanline-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='1' fill='%23000000' fill-opacity='0.28'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='1' fill='%23000000' fill-opacity='0.22'/%3E%3C/svg%3E");
   transition: opacity 0.2s ease;
 }
 
@@ -931,50 +933,52 @@
 }
 
 .project-content {
-  padding: 22px 24px 24px;
+  padding: 24px 26px 26px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 13px;
   flex: 1;
 }
 
 .card-title-rgb {
-  font-family: var(--display);
-  font-size: 23px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.18;
-  color: var(--fg);
-  transition: text-shadow 0.16s ease, transform 0.16s ease;
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #ffffff;
+  transition: text-shadow 0.16s ease;
 }
 
 .project-card:hover .card-title-rgb {
   text-shadow:
-    -2px 0 0 var(--red-split),
-    2px 0 0 var(--cyan-split);
+    -1.5px 0 0 var(--red-split),
+    1.5px 0 0 var(--cyan-split);
 }
 
 .project-desc {
-  font-size: 14.5px;
-  line-height: 1.6;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.66;
   color: var(--fg-secondary);
 }
 
 .project-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
   margin-top: 2px;
 }
 
 .project-tags span {
-  padding: 4px 9px;
-  background: #141419;
+  padding: 5px 10px;
+  background: #17171f;
   border: 1px solid var(--line-strong);
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
-  color: #e4e4ec;
+  color: #f1f3f9;
 }
 
 .project-footer {
@@ -990,14 +994,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 9px 15px;
-  font-family: var(--mono);
-  font-size: 12px;
+  padding: 10px 16px;
+  font-family: var(--sans);
+  font-size: 13.5px;
   font-weight: 700;
-  text-transform: uppercase;
-  background: var(--fg);
+  background: #ffffff;
   color: #050505;
-  border: 2px solid var(--fg);
+  border: 2px solid #ffffff;
   box-shadow: 3px 3px 0 var(--cobalt);
   transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
 }
@@ -1011,31 +1014,31 @@
 }
 
 .card-link.secondary {
-  background: transparent;
-  color: var(--fg);
+  background: #13131a;
+  color: #ffffff;
   border: 2px solid var(--line-strong);
   box-shadow: none;
 }
 
 .card-link.secondary:hover {
-  background: var(--fg);
+  background: #ffffff;
   color: #050505;
-  border-color: var(--fg);
+  border-color: #ffffff;
   box-shadow: 4px 4px 0 var(--cobalt);
 }
 
 .private-tag {
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--sans);
+  font-size: 13px;
   font-weight: 600;
   color: var(--fg-secondary);
-  padding: 7px 12px;
-  background: #101015;
+  padding: 8px 13px;
+  background: #13131a;
   border: 1.5px dashed var(--line-strong);
 }
 
 /* ==========================================================================
-   5. CAPABILITIES — KINETIC ECHO NUMBER POSTERS (LIKE "RRR" / "59" PINS)
+   5. CAPABILITIES — CLEAR READABLE CARDS + KINETIC NUMBER POSTERS
    ========================================================================== */
 .services-wrap {
   border-top: 2px solid var(--line-strong);
@@ -1087,20 +1090,18 @@
 .srv-num {
   position: relative;
   font-family: var(--poster);
-  font-size: 48px;
-  line-height: 0.9;
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 1;
   color: #ffffff;
-  text-shadow:
-    6px 0 0 var(--cobalt),
-    12px 0 0 rgba(255, 255, 255, 0.16);
+  text-shadow: 5px 5px 0 var(--cobalt);
   transition: text-shadow 0.2s ease;
 }
 
 .srv-card:hover .srv-num {
   text-shadow:
-    -3px 0 0 var(--red-split),
-    4px 0 0 var(--cyan-split),
-    10px 0 0 var(--cobalt);
+    -2.5px 0 0 var(--red-split),
+    2.5px 0 0 var(--cyan-split);
 }
 
 .srv-star {
@@ -1114,21 +1115,23 @@
 }
 
 .srv-card h3 {
-  font-family: var(--display);
+  font-family: var(--sans);
   font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 10px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  margin-bottom: 12px;
 }
 
 .srv-card p {
-  font-size: 14.5px;
-  line-height: 1.64;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.68;
   color: var(--fg-secondary);
 }
 
 /* ==========================================================================
-   6. SOLID ELECTRIC COBALT POSTER CONTACT BLOCK (ZERO GRADIENTS)
+   6. SOLID ELECTRIC COBALT POSTER CONTACT BLOCK (HIGH-LEGIBILITY HEADLINE)
    ========================================================================== */
 .contact-section {
   padding: 20px 0 54px;
@@ -1150,32 +1153,33 @@
 
 .contact-kicker {
   display: inline-block;
-  padding: 4px 10px;
+  padding: 5px 12px;
   background: #050505;
   color: var(--acid);
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   margin-bottom: 14px;
 }
 
 .contact-card h2 {
   font-family: var(--poster);
-  font-size: clamp(34px, 4.4vw, 58px);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.015em;
-  line-height: 0.98;
-  margin-bottom: 12px;
-  max-width: 22ch;
+  font-size: clamp(26px, 3.2vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 14px;
+  max-width: 24ch;
 }
 
 .contact-card p {
-  color: #eef2ff;
-  max-width: 54ch;
-  font-size: 16px;
+  color: #ffffff;
+  max-width: 56ch;
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.65;
 }
 
 .footer {
@@ -1187,9 +1191,10 @@
   margin-top: 56px;
   padding-top: 24px;
   border-top: 2px solid var(--line-strong);
-  font-family: var(--mono);
-  font-size: 12.5px;
-  color: var(--fg-muted);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--fg-secondary);
 }
 
 .footer-nav {
@@ -1201,17 +1206,17 @@
 .footer-nav a:hover {
   color: #050505;
   background: var(--acid);
-  padding-inline: 4px;
+  padding-inline: 5px;
 }
 
 /* ==========================================================================
-   7. BRUTALIST CASE STUDY MODAL
+   7. BRUTALIST CASE STUDY MODAL (CLEAN HIGH-CONTRAST READING)
    ========================================================================== */
 .modal-bg {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(5, 5, 5, 0.9);
+  background: rgba(5, 5, 5, 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1232,10 +1237,10 @@
   width: min(95vw, 960px);
   max-height: 92dvh;
   overflow-y: auto;
-  background: #0a0a0d;
+  background: #0c0c10;
   border: 2px solid #ffffff;
   box-shadow: 12px 12px 0 var(--cobalt);
-  padding: 26px;
+  padding: 28px;
   animation: popModal 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -1262,33 +1267,31 @@
 
 .modal-header small {
   display: inline-block;
-  padding: 2px 8px;
+  padding: 3px 10px;
   background: var(--cobalt);
   color: #ffffff;
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--sans);
+  font-size: 12.5px;
   font-weight: 700;
-  text-transform: uppercase;
   margin-bottom: 8px;
 }
 
 .modal-header h3 {
   font-family: var(--poster);
-  font-size: clamp(26px, 3vw, 38px);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .modal-close {
-  padding: 8px 14px;
+  padding: 9px 16px;
   background: var(--fg);
   color: #050505;
   border: 2px solid #ffffff;
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13.5px;
   font-weight: 700;
-  text-transform: uppercase;
   transition: background 0.14s, transform 0.14s;
 }
 
@@ -1304,38 +1307,39 @@
   object-fit: contain;
   background: #050505;
   border: 2px solid var(--line-strong);
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .modal-lead {
-  font-size: 16px;
-  color: var(--fg);
-  line-height: 1.62;
-  margin-bottom: 18px;
+  font-size: 16.5px;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.66;
+  margin-bottom: 20px;
 }
 
 .modal-label {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--acid);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .modal-list {
   list-style: none;
   display: grid;
-  gap: 9px;
-  margin-bottom: 22px;
+  gap: 10px;
+  margin-bottom: 24px;
 }
 
 .modal-list li {
   position: relative;
-  padding-left: 20px;
-  font-size: 14.5px;
-  line-height: 1.6;
+  padding-left: 22px;
+  font-size: 15.5px;
+  line-height: 1.66;
   color: var(--fg-secondary);
 }
 
@@ -1343,7 +1347,7 @@
   content: '■';
   position: absolute;
   left: 0;
-  top: 0;
+  top: 2px;
   font-size: 11px;
   color: var(--acid);
 }
@@ -1378,7 +1382,7 @@
     flex-direction: column;
   }
   .project-content {
-    padding: 18px;
+    padding: 20px;
   }
   .modal-box {
     padding: 18px;
