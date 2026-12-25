@@ -144,39 +144,6 @@ export const PROJECTS: ProjectItem[] = [
     links: [],
   },
   {
-    id: 'robin',
-    cat: 'ext',
-    year: '2026',
-    accent: '#22c55e',
-    title: 'ROBIN — On-Chain Terminal',
-    preview: '/previews/robin.jpg',
-    stack: ['Chrome MV3', 'TypeScript', 'Solana / EVM RPC', 'DEX Screener API'],
-    typeUk: 'Браузерне розширення Chrome + Вебтермінал',
-    typeEn: 'Chrome Extension + Web On-Chain Terminal',
-    shortUk:
-      'Криптотермінал у бічній панелі Chrome: anti-rug аудит смартконтрактів Solana/EVM, моніторинг гаманця, бейджі токенів у стрічці X/Twitter і демо-торгівля.',
-    shortEn:
-      'Chrome crypto terminal with deep Solana/EVM anti-rug token audits, wallet tracking, automatic X/Twitter contract badges, and paper trading.',
-    detailsUk: [
-      'Перевірка контрактів за секунду: статус DEX Paid/Boosts, Mint & Freeze authority, концентрація топ-10 холдерів і slippage',
-      'Контент-скрипт для X/Twitter, який автоматично підсвічує знайдені адреси токенів прямо в постах',
-      'Вкладки Market, Wallet, Scanner, Focus і Tools із синхронізованим вебтерміналом',
-    ],
-    detailsEn: [
-      'Audits DEX Paid status, Mint/Freeze authority, top-10 holder concentration, and SOL slippage impact from any contract or link',
-      'In-feed X/Twitter overlay automatically badging contract addresses as you scroll',
-      'Full 5-tab workspace (Market, Wallet, Scanner, Focus, Tools) running both in Chrome Side Panel and on the web',
-    ],
-    links: [
-      {
-        labelUk: 'Відкрити термінал ↗',
-        labelEn: 'Open Web Terminal ↗',
-        href: 'https://yuzuha-robinhood.vercel.app/',
-        kind: 'live',
-      },
-    ],
-  },
-  {
     id: 'yuzu',
     cat: 'web',
     year: '2026',
@@ -550,13 +517,13 @@ export const DICT = {
     heroTitleAccent: 'автоматизація під ключ.',
     heroSub:
       'Збираю живі продукти без посередників: фінансові боти для ФОП (виписки 11 банків і ПРРО → Excel), платіжні TON-системи, парсери маркетплейсів, Chrome-розширення та Windows-софт.',
-    btnWorks: 'Дивитися 15 кейсів',
+    btnWorks: 'Дивитися 14 кейсів',
     btnWrite: 'Telegram · @mydanchik_o ↗',
     stageHint: 'Наведи або перемикай живі прев’ю',
     metrics: [
       { v: '5+', l: 'років у розробці' },
       { v: '25+', l: 'запущених продуктів' },
-      { v: '15', l: 'реальних кейсів нижче' },
+      { v: '14', l: 'реальних кейсів нижче' },
     ],
     worksKicker: 'ПОРТФОЛІО · РЕАЛЬНІ ЕКРАНИ ТА КОД',
     worksHeading: 'Вибрані роботи',
@@ -611,13 +578,13 @@ export const DICT = {
     heroTitleAccent: 'turnkey automation.',
     heroSub:
       'Direct engineering without middlemen: financial & bank-statement Telegram bots (PDF/XLSX/OCR → Excel), TON billing WebApps, marketplace scrapers, Chrome extensions, and Windows software.',
-    btnWorks: 'Explore 15 case studies',
+    btnWorks: 'Explore 14 case studies',
     btnWrite: 'Telegram · @mydanchik_o ↗',
     stageHint: 'Hover to tilt · switch live builds',
     metrics: [
       { v: '5+', l: 'years in production' },
       { v: '25+', l: 'shipped products' },
-      { v: '15', l: 'real case studies' },
+      { v: '14', l: 'real case studies' },
     ],
     worksKicker: 'PORTFOLIO · REAL PRODUCTION SCREENS & CODE',
     worksHeading: 'Selected work',

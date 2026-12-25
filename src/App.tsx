@@ -14,10 +14,10 @@ type FilterCat = 'all' | ProjectCategory
 
 const STAGE_SLIDES: [string, string | null][] = [
   ['fop-bot', 'ops-bot'],
-  ['konsol', 'robin'],
+  ['konsol', 'blink'],
   ['yuzu', 'rilumi'],
   ['ton-bot', 'crispets'],
-  ['blink', 'bay'],
+  ['nexus', 'bay'],
 ]
 
 function loadInitialLang(): Lang {
